@@ -8,6 +8,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- jsPDF untuk penjanaan PDF 1 muka surat terus -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+    <!-- Data Logo Rasmi MRSM Asal -->
+    <script src="assets/logo-mrsm-data.js"></script>
     <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -287,6 +289,8 @@
                                     <option value="LAPORAN PROGRAM">LAPORAN PROGRAM</option>
                                     <option value="LAPORAN BENGKEL">LAPORAN BENGKEL</option>
                                     <option value="LAPORAN INTERVENSI">LAPORAN INTERVENSI</option>
+                                    <option value="LAPORAN ANALISIS UJIAN">LAPORAN ANALISIS UJIAN</option>
+                                    <option value="LAPORAN REKOD PRESTASI">LAPORAN REKOD PRESTASI</option>
                                 </select>
                             </div>
                             <div>
@@ -356,9 +360,12 @@
                             <input type="file" id="inputGambarOpr" accept="image/*" multiple onchange="muatGambarOpr(event)" class="block w-full text-xs text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-yellow-400 file:text-black hover:file:bg-yellow-500 cursor-pointer">
                             <div id="senaraiThumbOpr" class="flex flex-wrap gap-2"></div>
 
-                            <div class="pt-1">
-                                <label class="block text-[11px] text-gray-400 font-semibold mb-1">🏅 Logo Sekolah / Unit (Pilihan — guna lencana MRSMKu jika kosong)</label>
-                                <input type="file" id="inputLogoOpr" accept="image/*" onchange="muatLogoOpr(event)" class="block w-full text-xs text-gray-400 file:mr-3 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-zinc-800 file:text-gray-200 hover:file:bg-zinc-700 cursor-pointer">
+                            <div class="pt-1 flex items-center gap-3 bg-zinc-950/70 border border-zinc-800 rounded-xl p-2.5">
+                                <img id="previewLogoRasmi" src="assets/logo-mrsm.webp" alt="Logo Rasmi MRSM" class="h-12 w-auto object-contain shrink-0">
+                                <p class="text-[11px] text-gray-300 leading-snug">
+                                    <span class="text-yellow-400 font-bold block">Logo Rasmi MRSM Asal Aktif</span>
+                                    Digunakan secara kekal (tanpa ubah suai bentuk, objek &amp; teks) pada semua janaan Laporan, Analisis, Prestasi &amp; RPH.
+                                </p>
                             </div>
                         </div>
 
@@ -528,11 +535,16 @@
 
                         <textarea id="outputPrh" class="flex-grow min-h-[300px] w-full bg-zinc-950 border border-zinc-700 p-3.5 rounded-xl text-xs sm:text-sm text-gray-100 focus:border-yellow-400 outline-none leading-relaxed font-mono" placeholder="PRH lengkap (Objektif, Kriteria Kejayaan, Set Induksi, Aktiviti PdPc, BBM, EMK, PBD &amp; Refleksi) akan dipaparkan di sini."></textarea>
 
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <button onclick="muatTurunImejPrh()" class="bg-yellow-400 text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm hover:bg-yellow-500 transition shadow focus:outline-none">🖼️ Imej RPH / PRH (.png)</button>
+                            <button onclick="muatTurunPdfPrh()" class="bg-white text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm hover:bg-gray-200 transition shadow focus:outline-none">📄 PDF RPH (1 Muka)</button>
+                        </div>
+
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button onclick="simpanRekod('prh')" class="bg-white text-black font-extrabold py-2 px-3 rounded-xl text-xs hover:bg-gray-200 transition focus:outline-none">💾 Simpan</button>
+                            <button onclick="simpanRekod('prh')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">💾 Simpan</button>
                             <button onclick="salinTeks('outputPrh', this)" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">📋 Salin</button>
                             <button onclick="muatTurunDoc('outputPrh', 'PRH_BM_MRSMKu')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">⬇️ Word (.doc)</button>
-                            <button onclick="cetakDokumen('outputPrh')" class="bg-yellow-400 text-black font-extrabold py-2 px-3 rounded-xl text-xs hover:bg-yellow-500 transition focus:outline-none">🖨️ Cetak/PDF</button>
+                            <button onclick="cetakDokumen('outputPrh')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">🖨️ Cetak</button>
                         </div>
                     </div>
                 </div>
@@ -575,22 +587,22 @@
         </div>
     </div>
 
-    <!-- Modal Pratonton Imej Laporan Sekeping -->
+    <!-- Modal Pratonton Imej Sekeping (OPR Laporan & RPH/PRH) -->
     <div id="modalPratontonImej" class="fixed inset-0 bg-black/90 backdrop-blur-md z-[65] hidden justify-center items-center p-3 sm:p-6">
         <div class="bg-zinc-900 border border-yellow-400/50 w-full max-w-2xl rounded-3xl flex flex-col overflow-hidden max-h-[92vh] shadow-2xl">
             <div class="bg-yellow-400 text-black px-5 py-3.5 flex justify-between items-center font-bold">
                 <div>
-                    <h3 class="text-base font-extrabold">🖼️ Pratonton Laporan Sekeping (A4)</h3>
-                    <p class="text-[11px] text-black/75 font-semibold">Sedia untuk dikongsi sebagai imej PNG atau PDF 1 muka surat</p>
+                    <h3 id="tajukPratontonImej" class="text-base font-extrabold">🖼️ Pratonton Dokumen Sekeping (A4)</h3>
+                    <p class="text-[11px] text-black/75 font-semibold">Menggunakan Logo Rasmi MRSM asal — sedia untuk PNG atau PDF 1 muka surat</p>
                 </div>
                 <button onclick="tutupModalPratontonImej()" class="text-black hover:bg-black hover:text-yellow-400 w-8 h-8 rounded-full flex items-center justify-center text-xl font-bold transition focus:outline-none">&times;</button>
             </div>
             <div class="p-4 overflow-y-auto bg-zinc-950 flex justify-center">
-                <img id="imgPratontonLaporan" alt="Pratonton Laporan 1 Muka Surat" class="w-full max-w-lg rounded-xl border border-zinc-700 shadow-lg bg-white">
+                <img id="imgPratontonLaporan" alt="Pratonton Dokumen 1 Muka Surat" class="w-full max-w-lg rounded-xl border border-zinc-700 shadow-lg bg-white">
             </div>
             <div class="p-4 border-t border-zinc-800 bg-zinc-900 flex flex-wrap gap-2 justify-end">
-                <button onclick="muatTurunImejLaporan(true)" class="bg-white text-black font-extrabold py-2 px-4 rounded-xl text-xs hover:bg-gray-200 transition">⬇️ Muat Turun Imej (.png)</button>
-                <button onclick="muatTurunPdfLaporan()" class="bg-yellow-400 text-black font-extrabold py-2 px-4 rounded-xl text-xs hover:bg-yellow-500 transition">📄 Muat Turun PDF (1 Muka)</button>
+                <button onclick="muatTurunImejAktif()" class="bg-white text-black font-extrabold py-2 px-4 rounded-xl text-xs hover:bg-gray-200 transition">⬇️ Muat Turun Imej (.png)</button>
+                <button onclick="muatTurunPdfAktif()" class="bg-yellow-400 text-black font-extrabold py-2 px-4 rounded-xl text-xs hover:bg-yellow-500 transition">📄 Muat Turun PDF (1 Muka)</button>
                 <button onclick="tutupModalPratontonImej()" class="bg-zinc-800 text-gray-200 border border-zinc-700 font-bold py-2 px-4 rounded-xl text-xs hover:bg-zinc-700 transition">Tutup</button>
             </div>
         </div>
@@ -919,9 +931,43 @@
             }
         }
 
-        // Logik MODUL LAPORAN — ONE PAGE REPORT (OPR)
+        // Logik MODUL LAPORAN — ONE PAGE REPORT (OPR) & LOGO RASMI MRSM ASAL
         let gambarOprList = [];
-        let logoOprImg = null;
+        let logoRasmiMrsmImg = null;
+        let pratontonMod = "laporan";
+
+        (function muatLogoRasmiMrsm() {
+            const src = window.LOGO_MRSM_DATA_URL || "assets/logo-mrsm.webp";
+            const img = new Image();
+            img.onload = () => {
+                logoRasmiMrsmImg = img;
+                const prev = document.getElementById("previewLogoRasmi");
+                if (prev) prev.src = src;
+            };
+            img.src = src;
+        })();
+
+        function dapatkanLogoRasmiAsync() {
+            if (logoRasmiMrsmImg && logoRasmiMrsmImg.complete) return Promise.resolve(logoRasmiMrsmImg);
+            return new Promise((resolve) => {
+                const src = window.LOGO_MRSM_DATA_URL || "assets/logo-mrsm.webp";
+                const img = new Image();
+                img.onload = () => { logoRasmiMrsmImg = img; resolve(img); };
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        function lukisLogoRasmiAsal(ctx, centerX, centerY, maxSize) {
+            if (!logoRasmiMrsmImg) return;
+            const nw = logoRasmiMrsmImg.naturalWidth || logoRasmiMrsmImg.width;
+            const nh = logoRasmiMrsmImg.naturalHeight || logoRasmiMrsmImg.height;
+            if (!nw || !nh) return;
+            const skala = Math.min(maxSize / nw, maxSize / nh);
+            const lw = nw * skala;
+            const lh = nh * skala;
+            ctx.drawImage(logoRasmiMrsmImg, centerX - lw / 2, centerY - lh / 2, lw, lh);
+        }
 
         function muatGambarOpr(event) {
             const files = Array.from(event.target.files || []);
@@ -969,18 +1015,6 @@
                 wrap.appendChild(btn);
                 box.appendChild(wrap);
             });
-        }
-
-        function muatLogoOpr(event) {
-            const file = event.target.files?.[0];
-            if (!file) { logoOprImg = null; return; }
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const img = new Image();
-                img.onload = () => { logoOprImg = img; };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
         }
 
         function ambilDataOpr() {
@@ -1322,15 +1356,28 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             }
         }
 
-        function muatTurunDoc(textareaId, awalanNama) {
-            const teks = document.getElementById(textareaId).value.trim();
-            if (!teks) return;
+        function eksportWordDenganLogo(awalanNama, tajukDokumen, teks) {
+            const logoSrc = window.LOGO_MRSM_DATA_URL || "assets/logo-mrsm.webp";
             const kandunganHtml = `
                 <html xmlns:o="urn:schemas-microsoft-com:office:office"
                       xmlns:w="urn:schemas-microsoft-com:office:word"
                       xmlns="http://www.w3.org/TR/REC-html40">
-                <head><meta charset="utf-8"><title>${awalanNama}</title></head>
-                <body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; white-space: pre-wrap;">${escapeHtml(teks)}</body>
+                <head><meta charset="utf-8"><title>${escapeHtml(awalanNama)}</title></head>
+                <body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #111827;">
+                    <table style="width:100%; border-bottom: 3px solid #ca8a04; margin-bottom: 14px; padding-bottom: 10px;">
+                        <tr>
+                            <td style="vertical-align: middle;">
+                                <div style="font-size: 14pt; font-weight: bold; color: #0f172a;">MAKTAB RENDAH SAINS MARA KUANTAN</div>
+                                <div style="font-size: 11pt; font-weight: bold; color: #b45309;">${escapeHtml(tajukDokumen)}</div>
+                                <div style="font-size: 9pt; color: #4b5563;">Portal Digital Kelas Bahasa Melayu MRSMKu</div>
+                            </td>
+                            <td style="width: 95px; text-align: right; vertical-align: middle;">
+                                <img src="${logoSrc}" alt="Logo Rasmi MRSM" style="height: 82px; width: auto;">
+                            </td>
+                        </tr>
+                    </table>
+                    <div style="white-space: pre-wrap;">${escapeHtml(teks)}</div>
+                </body>
                 </html>`;
             const blob = new Blob(["\ufeff", kandunganHtml], { type: "application/msword" });
             const url = URL.createObjectURL(blob);
@@ -1341,6 +1388,12 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             pautan.click();
             document.body.removeChild(pautan);
             URL.revokeObjectURL(url);
+        }
+
+        function muatTurunDoc(textareaId, awalanNama) {
+            const teks = document.getElementById(textareaId).value.trim();
+            if (!teks) return;
+            eksportWordDenganLogo(awalanNama, "RANCANGAN PENGAJARAN HARIAN (PRH / RPH) BAHASA MELAYU", teks);
         }
 
         async function salinTeksOpr(butang) {
@@ -1358,40 +1411,20 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
 
         function muatTurunDocOpr() {
             if (!pastikanTeksLaporanAda()) return;
-            const teks = gabungTeksOpr();
-            const kandunganHtml = `
-                <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                      xmlns:w="urn:schemas-microsoft-com:office:word"
-                      xmlns="http://www.w3.org/TR/REC-html40">
-                <head><meta charset="utf-8"><title>OPR_BM_MRSMKu</title></head>
-                <body style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; white-space: pre-wrap;">${escapeHtml(teks)}</body>
-                </html>`;
-            const blob = new Blob(["\ufeff", kandunganHtml], { type: "application/msword" });
-            const url = URL.createObjectURL(blob);
-            const pautan = document.createElement("a");
-            pautan.href = url;
-            pautan.download = `OPR_BM_MRSMKu_${new Date().toISOString().slice(0, 10)}.doc`;
-            document.body.appendChild(pautan);
-            pautan.click();
-            document.body.removeChild(pautan);
-            URL.revokeObjectURL(url);
+            const d = ambilDataOpr();
+            eksportWordDenganLogo("OPR_BM_MRSMKu", `${d.jenis} [${d.kod}]`, gabungTeksOpr());
         }
 
-        function cetakDokumen(textareaId) {
+        async function cetakDokumen(textareaId) {
+            await dapatkanLogoRasmiAsync();
             const zon = document.getElementById("zonCetakan");
-            if (textareaId === "outputLaporan") {
-                const kanvas = binaKanvasLaporan();
-                if (!kanvas) return;
-                zon.innerHTML = "";
-                const img = document.createElement("img");
-                img.src = kanvas.toDataURL("image/png");
-                img.alt = "One Page Report MRSMKu";
-                zon.appendChild(img);
-            } else {
-                const teks = document.getElementById(textareaId).value.trim();
-                if (!teks) return;
-                zon.textContent = teks;
-            }
+            const kanvas = textareaId === "outputLaporan" ? binaKanvasLaporan() : binaKanvasPrh();
+            if (!kanvas) return;
+            zon.innerHTML = "";
+            const img = document.createElement("img");
+            img.src = kanvas.toDataURL("image/png");
+            img.alt = textareaId === "outputLaporan" ? "One Page Report MRSMKu" : "Rancangan Pengajaran Harian MRSMKu";
+            zon.appendChild(img);
             window.print();
         }
 
@@ -1586,44 +1619,6 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             ctx.stroke();
         }
 
-        function lukisEmblemMRSMKu(ctx, cx, cy, r) {
-            ctx.save();
-            // Perisai Kuning Emas
-            ctx.beginPath();
-            ctx.moveTo(cx - r, cy - r * 0.85);
-            ctx.lineTo(cx + r, cy - r * 0.85);
-            ctx.lineTo(cx + r * 0.92, cy + r * 0.35);
-            ctx.quadraticCurveTo(cx, cy + r * 1.15, cx, cy + r * 1.15);
-            ctx.quadraticCurveTo(cx, cy + r * 1.15, cx - r * 0.92, cy + r * 0.35);
-            ctx.closePath();
-            ctx.fillStyle = "#facc15";
-            ctx.fill();
-            ctx.lineWidth = 6;
-            ctx.strokeStyle = "#1f2937";
-            ctx.stroke();
-
-            // Bulatan Merah / Hitam Tengah
-            ctx.beginPath();
-            ctx.arc(cx, cy, r * 0.54, 0, Math.PI * 2);
-            ctx.fillStyle = "#991b1b";
-            ctx.fill();
-            ctx.lineWidth = 4;
-            ctx.strokeStyle = "#111827";
-            ctx.stroke();
-
-            // Teks MARA / MRSMKu
-            ctx.fillStyle = "#111827";
-            ctx.font = "900 22px Inter, Arial, sans-serif";
-            ctx.textAlign = "center";
-            ctx.fillText("MRSM", cx, cy - r * 0.56);
-
-            ctx.fillStyle = "#facc15";
-            ctx.font = "800 24px Inter, Arial, sans-serif";
-            ctx.fillText("KUANTAN", cx, cy + 8);
-            ctx.textAlign = "left";
-            ctx.restore();
-        }
-
         function binaKanvasLaporan() {
             if (!pastikanTeksLaporanAda()) return null;
             const d = ambilDataOpr();
@@ -1683,16 +1678,8 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             ctx.moveTo(855, 150); ctx.lineTo(1010, 150);
             ctx.stroke();
 
-            // Logo kanan atas (gambar muat naik atau lencana vektor MRSMKu)
-            if (logoOprImg) {
-                const maxL = 178;
-                const rLogo = Math.min(maxL / logoOprImg.width, maxL / logoOprImg.height);
-                const lw = logoOprImg.width * rLogo;
-                const lh = logoOprImg.height * rLogo;
-                ctx.drawImage(logoOprImg, 1460 - lw / 2, 115 - lh / 2, lw, lh);
-            } else {
-                lukisEmblemMRSMKu(ctx, 1460, 118, 82);
-            }
+            // Logo Rasmi MRSM asal di kanan atas (tanpa ubah suai bentuk, objek & teks)
+            lukisLogoRasmiAsal(ctx, 1460, 114, 185);
 
             // 3. Ribon Melengkung Kuning-Oren (LAPORAN AKTIVITI [KOD])
             ctx.save();
@@ -1904,7 +1891,162 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             return canvas;
         }
 
-        function muatTurunImejLaporan(tanpaBukaPratonton = false) {
+        function pastikanTeksPrhAda() {
+            const output = document.getElementById("outputPrh");
+            if (output.value.trim()) return true;
+            janaPrhAI(false);
+            return Boolean(output.value.trim());
+        }
+
+        function binaKanvasPrh() {
+            if (!pastikanTeksPrhAda()) return null;
+            const teks = document.getElementById("outputPrh").value.trim();
+            const tarikh = formatTarikhPaparan(document.getElementById("prhTarikh").value);
+            const masa = document.getElementById("prhMasa").value.trim() || "-";
+            const kelas = document.getElementById("prhKelas").value.trim() || "-";
+            const kemahiran = document.getElementById("prhKemahiran").value;
+            const tajuk = document.getElementById("prhTajuk").value.trim() || "Pengajaran & Pemudahcaraan Bahasa Melayu";
+
+            const W = 1654;
+            const H = 2339;
+            const canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext("2d");
+
+            // Latar putih A4 rasmi
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = "#e4e4e7";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(2, 2, W - 4, H - 4);
+
+            // Kepala cerah dengan jalur kuning-hitam & Logo Rasmi MRSM asal di kanan atas
+            ctx.fillStyle = "#fefce8";
+            ctx.fillRect(0, 0, W, 224);
+            ctx.fillStyle = "#0d0d0d";
+            ctx.fillRect(0, 224, W, 8);
+            ctx.fillStyle = "#facc15";
+            ctx.fillRect(0, 232, W, 10);
+
+            ctx.fillStyle = "#0f172a";
+            ctx.font = "900 38px Inter, Arial, sans-serif";
+            ctx.fillText("MAKTAB RENDAH SAINS MARA KUANTAN", 80, 82);
+
+            ctx.fillStyle = "#b45309";
+            ctx.font = "800 30px Inter, Arial, sans-serif";
+            ctx.fillText("RANCANGAN PENGAJARAN HARIAN (PRH / RPH)", 80, 132);
+
+            ctx.fillStyle = "#374151";
+            ctx.font = "600 22px Inter, Arial, sans-serif";
+            ctx.fillText("UNIT BAHASA MELAYU  •  PORTAL DIGITAL BAHASA MELAYU MRSMKu", 80, 178);
+
+            // Logo Rasmi MRSM asal tanpa sebarang pengubahsuaian
+            lukisLogoRasmiAsal(ctx, 1465, 114, 178);
+
+            // Kad Ringkasan Parameter PdPc
+            const kadX = 80;
+            const kadY = 266;
+            const kadW = W - 160;
+            const kadH = 150;
+            ctx.fillStyle = "#fafafa";
+            ctx.fillRect(kadX, kadY, kadW, kadH);
+            ctx.strokeStyle = "#e4e4e7";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(kadX, kadY, kadW, kadH);
+            ctx.fillStyle = "#facc15";
+            ctx.fillRect(kadX, kadY, 10, kadH);
+
+            const potong = (s, had) => (s.length > had ? s.slice(0, had - 3) + "..." : s);
+            ctx.fillStyle = "#111827";
+            ctx.font = "700 23px Inter, Arial, sans-serif";
+            ctx.fillText(`Tajuk PdPc: ${potong(tajuk, 82)}`, kadX + 32, kadY + 42);
+
+            ctx.fillStyle = "#374151";
+            ctx.font = "600 20px Inter, Arial, sans-serif";
+            ctx.fillText(`Tarikh: ${potong(tarikh, 32)}`, kadX + 32, kadY + 86);
+            ctx.fillText(`Masa: ${potong(masa, 48)}`, kadX + 540, kadY + 86);
+            ctx.fillText(`Kelas: ${potong(kelas, 34)}`, kadX + 32, kadY + 126);
+            ctx.fillText(`Kemahiran: ${potong(kemahiran, 48)}`, kadX + 540, kadY + 126);
+
+            // Susun baris teks PRH/RPH (auto-laras supaya muat 1 muka surat A4)
+            const mentahBaris = teks.replace(/\r/g, "").split("\n");
+            const itemBaris = [];
+            let kosong = 0;
+            for (const b of mentahBaris) {
+                const bersih = b.replace(/\*\*/g, "").replace(/^#+\s*/, "").trimEnd();
+                const r = bersih.trim();
+                if (/^[=\-_]{4,}$/.test(r)) continue;
+                if (!r) {
+                    kosong++;
+                    if (kosong <= 1 && itemBaris.length > 0) itemBaris.push({ jenis: "kosong", teks: "" });
+                    continue;
+                }
+                kosong = 0;
+                const ialahTajuk = /^\d+\.\s+[A-Z0-9\s\/&(),:-]{3,}$/.test(r)
+                    || (/^[A-Z][A-Z0-9\s\/&(),:-]{4,}$/.test(r) && !r.includes(":"));
+                itemBaris.push({ jenis: ialahTajuk ? "tajuk" : "isi", teks: bersih });
+            }
+
+            const bodyX = 86;
+            const bodyY = 452;
+            const bodyMaxW = W - 172;
+            const bodyMaxY = H - 140;
+
+            function renderIsiPrh(saizFon, nisbah, lukis) {
+                let y = bodyY;
+                const jarak = Math.round(saizFon * nisbah);
+                for (const item of itemBaris) {
+                    if (item.jenis === "kosong") {
+                        y += Math.round(jarak * 0.42);
+                        continue;
+                    }
+                    if (item.jenis === "tajuk") {
+                        y += Math.round(jarak * 0.25);
+                        ctx.font = `800 ${saizFon + 1}px Inter, Arial, sans-serif`;
+                        if (lukis) {
+                            ctx.fillStyle = "#facc15";
+                            ctx.fillRect(bodyX, y - saizFon + 4, 8, saizFon);
+                            ctx.fillStyle = "#0d0d0d";
+                        }
+                        y = ukurDanLukisBarisTeks(ctx, item.teks, bodyX + 20, y, bodyMaxW - 20, jarak, lukis);
+                    } else {
+                        ctx.font = `400 ${saizFon}px Inter, Arial, sans-serif`;
+                        ctx.fillStyle = "#1f2937";
+                        y = ukurDanLukisBarisTeks(ctx, item.teks, bodyX, y, bodyMaxW, jarak, lukis);
+                    }
+                }
+                return y;
+            }
+
+            let saizFon = 24;
+            let nisbah = 1.42;
+            while (saizFon >= 13) {
+                if (renderIsiPrh(saizFon, nisbah, false) <= bodyMaxY) break;
+                saizFon -= 1;
+                if (saizFon < 18) nisbah = 1.3;
+            }
+            renderIsiPrh(saizFon, nisbah, true);
+
+            // Pengaki Rasmi
+            ctx.fillStyle = "#0d0d0d";
+            ctx.fillRect(0, H - 56, W, 56);
+            ctx.fillStyle = "#facc15";
+            ctx.fillRect(0, H - 62, W, 6);
+            ctx.fillStyle = "#facc15";
+            ctx.font = "800 19px Inter, Arial, sans-serif";
+            ctx.fillText("EXCELLENCE BY DESIGN", 80, H - 22);
+            ctx.fillStyle = "#d4d4d8";
+            ctx.font = "500 18px Inter, Arial, sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText("Portal Digital Kelas Bahasa Melayu MRSMKu  •  Dibangunkan Cikgu Wan Bee 2026", W - 80, H - 22);
+            ctx.textAlign = "left";
+
+            return canvas;
+        }
+
+        async function muatTurunImejLaporan(tanpaBukaPratonton = false) {
+            await dapatkanLogoRasmiAsync();
             const canvas = binaKanvasLaporan();
             if (!canvas) return;
             const urlData = canvas.toDataURL("image/png");
@@ -1917,6 +2059,8 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             document.body.removeChild(pautan);
 
             if (!tanpaBukaPratonton) {
+                pratontonMod = "laporan";
+                document.getElementById("tajukPratontonImej").textContent = "🖼️ Pratonton OPR Laporan Sekeping (A4)";
                 document.getElementById("imgPratontonLaporan").src = urlData;
                 const modal = document.getElementById("modalPratontonImej");
                 modal.classList.remove("hidden");
@@ -1924,7 +2068,8 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             }
         }
 
-        function muatTurunPdfLaporan() {
+        async function muatTurunPdfLaporan() {
+            await dapatkanLogoRasmiAsync();
             const canvas = binaKanvasLaporan();
             if (!canvas) return;
             const urlData = canvas.toDataURL("image/png");
@@ -1938,6 +2083,56 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             }
 
             cetakDokumen("outputLaporan");
+        }
+
+        async function muatTurunImejPrh(tanpaBukaPratonton = false) {
+            await dapatkanLogoRasmiAsync();
+            const canvas = binaKanvasPrh();
+            if (!canvas) return;
+            const urlData = canvas.toDataURL("image/png");
+
+            const pautan = document.createElement("a");
+            pautan.href = urlData;
+            pautan.download = `PRH_BM_MRSMKu_${new Date().toISOString().slice(0, 10)}.png`;
+            document.body.appendChild(pautan);
+            pautan.click();
+            document.body.removeChild(pautan);
+
+            if (!tanpaBukaPratonton) {
+                pratontonMod = "prh";
+                document.getElementById("tajukPratontonImej").textContent = "🖼️ Pratonton RPH / PRH Sekeping (A4)";
+                document.getElementById("imgPratontonLaporan").src = urlData;
+                const modal = document.getElementById("modalPratontonImej");
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            }
+        }
+
+        async function muatTurunPdfPrh() {
+            await dapatkanLogoRasmiAsync();
+            const canvas = binaKanvasPrh();
+            if (!canvas) return;
+            const urlData = canvas.toDataURL("image/png");
+
+            if (window.jspdf && window.jspdf.jsPDF) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+                doc.addImage(urlData, "PNG", 0, 0, 210, 297, undefined, "FAST");
+                doc.save(`PRH_BM_MRSMKu_${new Date().toISOString().slice(0, 10)}.pdf`);
+                return;
+            }
+
+            cetakDokumen("outputPrh");
+        }
+
+        function muatTurunImejAktif() {
+            if (pratontonMod === "prh") muatTurunImejPrh(true);
+            else muatTurunImejLaporan(true);
+        }
+
+        function muatTurunPdfAktif() {
+            if (pratontonMod === "prh") muatTurunPdfPrh();
+            else muatTurunPdfLaporan();
         }
 
         // Logik Teks-ke-Suara (TTS) Menggunakan Gemini AI Voice Model (+ sokongan pelayar sebagai sandaran)
