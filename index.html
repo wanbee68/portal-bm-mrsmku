@@ -10,6 +10,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
     <!-- Data Logo Rasmi MRSM Asal -->
     <script src="assets/logo-mrsm-data.js"></script>
+    <!-- Data RPT 2027 (T2-T5) & DSKP Bahasa Melayu -->
+    <script src="assets/rpt-dskp-data.js"></script>
     <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -103,17 +105,17 @@
         </header>
 
         <!-- Bahagian Butang Utama (Grid) -->
-        <!-- Memaparkan 9 butang yang responsif: 1 lajur di telefon pintar, 2 atau 3 lajur di skrin besar -->
+        <!-- Memaparkan 12 butang yang responsif: 1 lajur di telefon pintar, 2 atau 3 lajur di skrin besar -->
         <main class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-4xl px-2 mb-12">
             
             <!-- 1. BAHAN LATIHAN (Kuning) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_BAHAN_LATIHAN_DI_SINI" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
+            <a href="PAUTAN_GOOGLE_DRIVE_BAHAN_LATIHAN_DI_SINI" data-link-key="bahan_latihan" data-link-label="BAHAN LATIHAN" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Fail Rujukan</span>
                 <span class="text-xl">BAHAN LATIHAN</span>
             </a>
 
             <!-- 2. TIP-TIP DAN TEKNIK (Putih) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_TIP_TIP_TEKNIK_DI_SINI" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+            <a href="PAUTAN_GOOGLE_DRIVE_TIP_TIP_TEKNIK_DI_SINI" data-link-key="tip_teknik" data-link-label="TIP-TIP DAN TEKNIK" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Nota Padat</span>
                 <span class="text-xl">TIP-TIP DAN TEKNIK</span>
             </a>
@@ -130,20 +132,20 @@
                 <span class="text-xl">BETUL KE SALAH?</span>
             </button>
 
-            <!-- 5. PRETASIKu (Kuning) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_PRESTASIKU_DI_SINI" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
-                <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Markah &amp; Gred</span>
+            <!-- 5. PRETASIKu (Kuning - Dipautkan ke Portal Analisis Bahasa Melayu) -->
+            <a href="https://wanbee68.github.io/sistem-analisis-rhc-bm-spm/" data-link-key="prestasiku" data-link-label="PRETASIKu (Portal Analisis BM)" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
+                <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Portal Analisis BM</span>
                 <span class="text-xl">PRETASIKu</span>
             </a>
 
-            <!-- 6. ANALISIS (Putih) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_ANALISIS_DI_SINI" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+            <!-- 6. ANALISIS (Putih - Dipautkan ke Sistem Analisis Item BM SPM) -->
+            <a href="https://wanbee68.github.io/sistem-analisis-item-spm/" data-link-key="analisis" data-link-label="ANALISIS" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Pencapaian Ujian</span>
                 <span class="text-xl">ANALISIS</span>
             </a>
 
             <!-- 7. INTERVENSI (Putih) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_INTERVENSI_DI_SINI" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+            <a href="PAUTAN_GOOGLE_DRIVE_INTERVENSI_DI_SINI" data-link-key="intervensi" data-link-label="INTERVENSI" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Program Sokongan</span>
                 <span class="text-xl">INTERVENSI</span>
             </a>
@@ -154,11 +156,29 @@
                 <span class="text-xl">LAPORAN</span>
             </button>
 
-            <!-- 9. PENJANA PRH (Putih - Fitur Tambahan Penjana PRH PdPc) -->
-            <button onclick="bukaModalAI('prh')" class="sm:col-span-2 md:col-span-1 bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white focus:outline-none">
+            <!-- 9. PENJANA PRH (Putih - Fitur Tambahan Penjana RPH ikut RPT & DSKP) -->
+            <button onclick="bukaModalAI('prh')" class="bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white focus:outline-none">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Rancangan Harian ✨</span>
                 <span class="text-xl">PENJANA PRH</span>
             </button>
+
+            <!-- 10. SISTEM REKOD BACAANKU (Kuning - Fitur Baharu) -->
+            <a href="https://wanbee68.github.io/bacaanku-mrsm-kuantan/" data-link-key="bacaanku" data-link-label="REKOD BACAANKU" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
+                <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Sistem Bacaan Digital</span>
+                <span class="text-xl">REKOD BACAANKU</span>
+            </a>
+
+            <!-- 11. SMART OMR (Putih - Fitur Baharu) -->
+            <a href="https://wanbee68.github.io/omr-mudah-alih/" data-link-key="smart_omr" data-link-label="SMART OMR" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+                <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Imbasan Jawapan AI</span>
+                <span class="text-xl">SMART OMR</span>
+            </a>
+
+            <!-- 12. DASHBOARD PENANDAAN (Kuning - Fitur Baharu) -->
+            <a href="https://wanbee68.github.io/sistem-ubbm/" data-link-key="penandaan" data-link-label="DASHBOARD PENANDAAN" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
+                <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Rekod Markah &amp; Skor</span>
+                <span class="text-xl">DASHBOARD PENANDAAN</span>
+            </a>
 
         </main>
     </div>
@@ -431,16 +451,16 @@
         </div>
     </div>
 
-    <!-- Modul PENJANA PRH (Fitur Baharu) -->
+    <!-- Modul PENJANA PRH / RPH (Berdasarkan Template PS T5 + RPT T2-T5 + DSKP) -->
     <div id="modalPrh" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden justify-center items-center p-3 sm:p-6">
-        <div class="bg-zinc-900 border border-yellow-400/40 w-full max-w-4xl rounded-3xl flex flex-col overflow-hidden h-[90vh] max-h-[900px] shadow-[0_10px_40px_rgba(0,0,0,0.85)]">
+        <div class="bg-zinc-900 border border-yellow-400/40 w-full max-w-5xl rounded-3xl flex flex-col overflow-hidden h-[92vh] max-h-[920px] shadow-[0_10px_40px_rgba(0,0,0,0.85)]">
             <!-- Header Modal -->
             <div class="bg-white text-black px-5 py-4 flex justify-between items-center font-bold shadow-md">
                 <div class="flex items-center gap-3">
                     <span class="text-2xl bg-black text-yellow-400 p-2 rounded-xl flex items-center justify-center">🗓️</span>
                     <div>
-                        <h3 class="text-lg sm:text-xl leading-tight font-extrabold tracking-wide">PENJANA PRH</h3>
-                        <p class="text-[11px] text-black/75 font-bold tracking-wider">PERANCANGAN RANCANGAN HARIAN BAHASA MELAYU MRSMKu</p>
+                        <h3 class="text-lg sm:text-xl leading-tight font-extrabold tracking-wide">PENJANA PRH / RPH (PERANCANGAN SUBJEK)</h3>
+                        <p class="text-[11px] text-black/75 font-bold tracking-wider">RUJUKAN AUTOMATIK RPT TINGKATAN 2–5 &amp; DSKP • JANAAN 1 MUKA SURAT PDF</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -449,102 +469,198 @@
                 </div>
             </div>
 
-            <!-- Kandungan Penjana PRH -->
-            <div class="flex-grow overflow-y-auto p-4 sm:p-6 space-y-6 no-scrollbar bg-zinc-950/60">
+            <!-- Kandungan Penjana RPH -->
+            <div class="flex-grow overflow-y-auto p-4 sm:p-6 space-y-5 no-scrollbar bg-zinc-950/60">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Borang Input PRH -->
-                    <div class="space-y-4 bg-zinc-900/90 p-4 sm:p-5 rounded-2xl border border-zinc-800">
-                        <h4 class="text-sm font-extrabold uppercase tracking-wider text-yellow-400">1. Parameter Pengajaran (PdPc)</h4>
+                    <!-- Kiri: Tarikh, Tingkatan, Rujukan RPT & DSKP -->
+                    <div class="space-y-3.5 bg-zinc-900/90 p-4 sm:p-5 rounded-2xl border border-zinc-800">
+                        <h4 class="text-sm font-extrabold uppercase tracking-wider text-yellow-400">1. Tarikh, RPT (T2–T5) &amp; Rujukan DSKP</h4>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label class="block text-xs text-gray-300 font-semibold mb-1.5">Tarikh</label>
-                                <input type="date" id="prhTarikh" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Tarikh PdPc</label>
+                                <input type="date" id="prhTarikh" onchange="kemasKiniDariRPT(true)" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-300 font-semibold mb-1.5">Masa</label>
-                                <input type="text" id="prhMasa" value="8.00 - 9.00 pagi (60 minit)" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Tingkatan</label>
+                                <select id="prhTingkatan" onchange="kemasKiniDariRPT(false)" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
+                                    <option value="2">Tingkatan 2</option>
+                                    <option value="3">Tingkatan 3</option>
+                                    <option value="4">Tingkatan 4</option>
+                                    <option value="5" selected>Tingkatan 5</option>
+                                </select>
                             </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Minggu RPT</label>
+                                <select id="prhMinggu" onchange="kemasKiniDariRPT(false)" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none"></select>
+                            </div>
+                        </div>
+
+                        <!-- Paparan Status RPT Terhubung -->
+                        <div id="kotakRujukanRpt" class="bg-zinc-950 border border-yellow-400/40 rounded-xl p-3 text-xs space-y-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <span id="badgeRptMinggu" class="text-yellow-400 font-extrabold">RPT 2027 • MINGGU 1</span>
+                                <span id="badgeRptTarikh" class="text-gray-400">4 – 8 Jan 2027</span>
+                            </div>
+                            <p id="teksRptStatus" class="text-gray-200 font-semibold"></p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs text-gray-300 font-semibold mb-1.5">Tingkatan / Kelas</label>
-                                <input type="text" id="prhKelas" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Cth: 5 Ibnu Sina">
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Kelas &amp; Masa (Pilihan)</label>
+                                <input type="text" id="prhKelas" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Cth: 5 Ibnu Sina (8.00-9.00 pg)">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-300 font-semibold mb-1.5">Kemahiran / Fokus</label>
-                                <select id="prhKemahiran" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
-                                    <option value="Menulis (Karangan / Penulisan)">Menulis (Karangan / Penulisan)</option>
-                                    <option value="Membaca &amp; Pemahaman">Membaca &amp; Pemahaman</option>
-                                    <option value="Mendengar &amp; Bertutur">Mendengar &amp; Bertutur</option>
-                                    <option value="Tatabahasa &amp; Morfologi / Sintaksis">Tatabahasa &amp; Morfologi / Sintaksis</option>
-                                    <option value="Rumusan SPM">Rumusan SPM</option>
-                                    <option value="Seni Bahasa &amp; KOMSAS">Seni Bahasa &amp; KOMSAS</option>
-                                </select>
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Pertemuan</label>
+                                <input type="text" id="prhPertemuan" value="1 SESI PERTEMUAN" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs text-gray-300 font-semibold mb-1.5">Tema &amp; Tajuk PdPc</label>
-                            <input type="text" id="prhTajuk" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Cth: Tema Kesihatan | Karangan Bahagian B (Gaya Hidup Sihat)">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs text-gray-300 font-semibold mb-1.5">Standard Kandungan / Pembelajaran (Pilihan)</label>
-                            <input type="text" id="prhStandard" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Cth: 3.4 Menulis untuk menghasilkan sesuatu penulisan (atau biar AI cadangkan)">
+                            <label class="block text-xs text-gray-300 font-semibold mb-1">Pilih Tajuk daripada RPT Minggu Berkenaan</label>
+                            <select id="prhTajukSelect" onchange="pilihTajukRpt()" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none"></select>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs text-gray-300 font-semibold mb-1.5">Tahap Murid</label>
-                                <select id="prhTahap" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
-                                    <option value="Pelbagai Aras (Sederhana - Cemerlang)">Pelbagai Aras (Sederhana - Cemerlang)</option>
-                                    <option value="Aras Tinggi / Pengayaan">Aras Tinggi / Pengayaan</option>
-                                    <option value="Aras Sederhana / Bimbingan">Aras Sederhana / Bimbingan</option>
-                                    <option value="Pemulihan / Intervensi">Pemulihan / Intervensi</option>
-                                </select>
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Tema (Boleh Sunting)</label>
+                                <input type="text" id="prhTema" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Cth: TEMA 1: ANDA BERSIH, ANDA SIHAT">
                             </div>
                             <div>
-                                <label class="block text-xs text-gray-300 font-semibold mb-1.5">Pendekatan / PAK-21</label>
-                                <input type="text" id="prhKaedah" value="Think-Pair-Share, Peta i-Think" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none">
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Tajuk PdPc (Boleh Sunting)</label>
+                                <input type="text" id="prhTajuk" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Cth: CERGASKAN DIRIMU">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 font-semibold mb-1">Standard Kandungan (SK)</label>
+                            <textarea id="prhSk" rows="2" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-xs sm:text-sm text-white focus:border-yellow-400 outline-none leading-snug" placeholder="Auto daripada RPT / DSKP..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 font-semibold mb-1">Standard Pembelajaran Utama (SP)</label>
+                            <textarea id="prhSpUtama" rows="2" onchange="selaraskanObjektifAuto()" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-xs sm:text-sm text-white focus:border-yellow-400 outline-none leading-snug" placeholder="Auto daripada RPT / DSKP..."></textarea>
+                        </div>
+
+                        <!-- Pemilih SP & SP Terkait daripada DSKP -->
+                        <div class="bg-zinc-950/80 border border-zinc-800 rounded-xl p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-yellow-400">📚 Rujukan &amp; Tambah SP Terkait (DSKP)</span>
+                                <span class="text-[10px] text-gray-400">Gabung SK/SP merentas kemahiran</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <select id="dskpFilterBidang" onchange="isiSenaraiDskpSp()" class="bg-zinc-900 border border-zinc-700 p-2 rounded-lg text-xs text-white focus:border-yellow-400 outline-none">
+                                    <option value="1">1.0 Mendengar &amp; Bertutur</option>
+                                    <option value="2">2.0 Kemahiran Membaca</option>
+                                    <option value="3">3.0 Kemahiran Menulis</option>
+                                    <option value="4">4.0 Aspek Seni Bahasa</option>
+                                    <option value="5">5.0 Aspek Tatabahasa</option>
+                                </select>
+                                <select id="dskpPilihSp" class="bg-zinc-900 border border-zinc-700 p-2 rounded-lg text-xs text-white focus:border-yellow-400 outline-none"></select>
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="tetapkanSpUtamaDariDskp()" class="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white text-[11px] font-bold py-1.5 px-2.5 rounded-lg border border-zinc-700 transition">Guna Sebagai SK/SP Utama</button>
+                                <button type="button" onclick="tambahSpTerkaitDariDskp()" class="flex-1 bg-yellow-400 hover:bg-yellow-500 text-black text-[11px] font-extrabold py-1.5 px-2.5 rounded-lg transition">+ Tambah SP Terkait</button>
+                            </div>
+                            <textarea id="prhSpTerkait" rows="2" onchange="selaraskanObjektifAuto()" class="w-full bg-zinc-900 border border-zinc-700 p-2 rounded-lg text-xs text-gray-100 focus:border-yellow-400 outline-none leading-snug" placeholder="SP Terkait (pilihan — contoh 5.1.1 / 4.1.1)..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Objektif, Langkah Pembelajaran, PAK21, Penilaian & Jana Uji PDF -->
+                    <div class="flex flex-col space-y-3 bg-zinc-900/90 p-4 sm:p-5 rounded-2xl border border-zinc-800">
+                        <div class="flex justify-between items-center">
+                            <h4 class="text-sm font-extrabold uppercase tracking-wider text-yellow-400">2. Objektif, Aktiviti &amp; Templat PS (1 Muka)</h4>
+                            <span id="statusSimpanPrh" class="text-[11px] text-green-400 hidden">Disimpan!</span>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="text-xs text-red-400 font-extrabold uppercase">Objektif (Diselaraskan &amp; Boleh Sunting)</label>
+                                <button type="button" onclick="selaraskanObjektifAuto()" class="text-[11px] text-yellow-400 hover:underline font-bold">⚡ Selaras Auto</button>
+                            </div>
+                            <textarea id="prhObjektif" rows="3" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-xs sm:text-sm text-gray-100 focus:border-yellow-400 outline-none leading-snug"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 font-bold mb-1">Set Induksi</label>
+                            <textarea id="prhSetInduksi" rows="2" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-xs sm:text-sm text-gray-100 focus:border-yellow-400 outline-none leading-snug" placeholder="1. Murid menonton video/bahan rangsangan...&#10;2. Guru dan murid bersoal jawab..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 font-bold mb-1">Aktiviti (Proses PdP)</label>
+                            <textarea id="prhAktiviti" rows="4" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-xs sm:text-sm text-gray-100 focus:border-yellow-400 outline-none leading-snug" placeholder="1. Penerangan guru mengenai konsep/tajuk...&#10;2. Murid melaksanakan tugasan/latihan berfokus...&#10;3. Pembentangan dan semakan rakan sebaya..."></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-300 font-bold mb-1">Penutup</label>
+                            <textarea id="prhPenutup" rows="2" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-xs sm:text-sm text-gray-100 focus:border-yellow-400 outline-none leading-snug" placeholder="1. Murid merumuskan isi pembelajaran hari ini.&#10;2. Guru memberikan peneguhan dan tugasan susulan."></textarea>
+                        </div>
+
+                        <!-- Pedagogi Terbeza & PAK21 -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-zinc-950/70 border border-zinc-800 rounded-xl p-3">
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold text-gray-200">Pedagogi Terbeza</span>
+                                    <select id="prhTerbezaAda" class="bg-zinc-900 border border-zinc-700 text-xs rounded px-2 py-0.5 text-white">
+                                        <option value="Ada">Ada</option>
+                                        <option value="Tiada">Tiada</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1 text-[11px] text-gray-300">
+                                    <label class="flex items-center gap-1.5"><input type="checkbox" id="terbezaKandungan" checked class="accent-yellow-400"> Kandungan</label>
+                                    <label class="flex items-center gap-1.5"><input type="checkbox" id="terbezaProduk" checked class="accent-yellow-400"> Produk</label>
+                                    <label class="flex items-center gap-1.5"><input type="checkbox" id="terbezaProses" checked class="accent-yellow-400"> Proses</label>
+                                    <label class="flex items-center gap-1.5"><input type="checkbox" id="terbezaPersekitaran" class="accent-yellow-400"> Persekitaran</label>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-xs font-bold text-gray-200">PAK21</span>
+                                    <select id="prhPak21Ada" class="bg-zinc-900 border border-zinc-700 text-xs rounded px-2 py-0.5 text-white">
+                                        <option value="Ada">Ada</option>
+                                        <option value="Tiada">Tiada</option>
+                                    </select>
+                                </div>
+                                <input type="text" id="prhPak21Teks" value="Fikir-Pasang-Kongsi (Think Pair Share), Main Peranan, Rakan Berbual" class="w-full bg-zinc-900 border border-zinc-700 p-2 rounded-lg text-xs text-white focus:border-yellow-400 outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Penilaian Formatif</label>
+                                <input type="text" id="prhPenilaian" value="Lembaran kerja, Pemerhatian, Tugasan individu/kumpulan, Lisan, Perbincangan" class="w-full bg-zinc-950 border border-zinc-700 p-2 rounded-xl text-xs text-white focus:border-yellow-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-300 font-semibold mb-1">Pautan Bahan Penilaian Formatif</label>
+                                <input type="text" id="prhPautanPenilaian" class="w-full bg-zinc-950 border border-zinc-700 p-2 rounded-xl text-xs text-white focus:border-yellow-400 outline-none placeholder-gray-500" placeholder="Masukkan pautan untuk bahan (pilihan)">
                             </div>
                         </div>
 
                         <div id="loadingPrh" class="hidden text-xs text-yellow-400 flex items-center gap-2">
                             <div class="spinner border-2 border-transparent border-t-yellow-400 w-3.5 h-3.5 rounded-full"></div>
-                            <span>Menjana PRH lengkap mengikut format KSSM Bahasa Melayu...</span>
+                            <span>Menyelaraskan objektif &amp; aktiviti PdP menggunakan AI...</span>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                            <button onclick="janaPrhAI(true)" class="bg-yellow-400 text-black font-extrabold py-2.5 px-4 rounded-xl text-sm hover:bg-yellow-500 transition shadow focus:outline-none">
-                                ✨ Jana PRH AI
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button onclick="janaPrhAI(true)" class="bg-zinc-800 text-yellow-400 border border-yellow-400/50 font-extrabold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">
+                                ✨ Selaras Objektif &amp; Langkah AI
                             </button>
-                            <button onclick="janaPrhAI(false)" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2.5 px-4 rounded-xl text-sm hover:bg-zinc-700 transition focus:outline-none">
-                                📄 Templat Pantas
+                            <button onclick="janaPrhAI(false)" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">
+                                ⚡ Selaras Draf Pantas
                             </button>
                         </div>
-                    </div>
 
-                    <!-- Pratonton & Eksport PRH -->
-                    <div class="flex flex-col space-y-3 bg-zinc-900/90 p-4 sm:p-5 rounded-2xl border border-zinc-800">
-                        <div class="flex justify-between items-center">
-                            <h4 class="text-sm font-extrabold uppercase tracking-wider text-yellow-400">2. Draf PRH &amp; Refleksi</h4>
-                            <span id="statusSimpanPrh" class="text-[11px] text-green-400 hidden">Disimpan!</span>
-                        </div>
-
-                        <textarea id="outputPrh" class="flex-grow min-h-[300px] w-full bg-zinc-950 border border-zinc-700 p-3.5 rounded-xl text-xs sm:text-sm text-gray-100 focus:border-yellow-400 outline-none leading-relaxed font-mono" placeholder="PRH lengkap (Objektif, Kriteria Kejayaan, Set Induksi, Aktiviti PdPc, BBM, EMK, PBD &amp; Refleksi) akan dipaparkan di sini."></textarea>
-
+                        <!-- Butang Utama Jana Uji & Simpan PDF -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                            <button onclick="muatTurunImejPrh()" class="bg-yellow-400 text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm hover:bg-yellow-500 transition shadow focus:outline-none">🖼️ Imej RPH / PRH (.png)</button>
-                            <button onclick="muatTurunPdfPrh()" class="bg-white text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm hover:bg-gray-200 transition shadow focus:outline-none">📄 PDF RPH (1 Muka)</button>
+                            <button onclick="janaUjiRph()" class="bg-yellow-400 text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm hover:bg-yellow-500 transition shadow focus:outline-none">👁️ Jana Uji RPH (1 Muka)</button>
+                            <button onclick="muatTurunPdfPrh()" class="bg-white text-black font-extrabold py-2.5 px-3 rounded-xl text-xs sm:text-sm hover:bg-gray-200 transition shadow focus:outline-none">📄 Simpan Fail PDF (1 Muka)</button>
                         </div>
 
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                            <button onclick="simpanRekod('prh')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">💾 Simpan</button>
-                            <button onclick="salinTeks('outputPrh', this)" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">📋 Salin</button>
-                            <button onclick="muatTurunDoc('outputPrh', 'PRH_BM_MRSMKu')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">⬇️ Word (.doc)</button>
-                            <button onclick="cetakDokumen('outputPrh')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-3 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">🖨️ Cetak</button>
+                            <button onclick="simpanRekod('prh')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-2 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">💾 Simpan</button>
+                            <button onclick="salinTeksPrh(this)" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-2 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">📋 Salin</button>
+                            <button onclick="muatTurunDocPrh()" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-2 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">⬇️ Word</button>
+                            <button onclick="cetakDokumen('outputPrh')" class="bg-zinc-800 text-white border border-zinc-700 font-bold py-2 px-2 rounded-xl text-xs hover:bg-zinc-700 transition focus:outline-none">🖨️ Cetak</button>
                         </div>
                     </div>
                 </div>
@@ -552,12 +668,35 @@
                 <!-- Rekod PRH Tersimpan -->
                 <div class="bg-zinc-900/80 p-4 rounded-2xl border border-zinc-800">
                     <div class="flex justify-between items-center mb-3">
-                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-300">Rekod PRH Tersimpan (Pelayar Ini)</h4>
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gray-300">Rekod RPH / PRH Tersimpan (Pelayar Ini)</h4>
                         <span class="text-[11px] text-gray-500">Klik untuk muat semula</span>
                     </div>
                     <div id="senaraiRekodPrh" class="space-y-2 text-xs text-gray-400">
                         Tiada rekod PRH disimpan lagi.
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Tetapan Pautan Butang (Elak Ralat 404 jika URL belum diisi) -->
+    <div id="modalTetapanPautan" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] hidden justify-center items-center p-4">
+        <div class="bg-zinc-900 border border-yellow-400/50 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
+            <div class="bg-yellow-400 text-black px-5 py-3.5 flex justify-between items-center font-bold">
+                <h3 id="tajukModalPautan" class="text-base font-extrabold">🔗 Tetapkan Pautan Portal / Drive</h3>
+                <button onclick="tutupModalPautan()" class="text-black hover:bg-black hover:text-yellow-400 w-8 h-8 rounded-full flex items-center justify-center text-xl font-bold transition focus:outline-none">&times;</button>
+            </div>
+            <div class="p-5 space-y-4 text-sm text-gray-300">
+                <p class="text-xs leading-relaxed text-gray-300">
+                    Pautan bagi butang <strong id="namaButangPautan" class="text-yellow-400"></strong> belum ditetapkan lagi (disimpan selamat supaya tidak memaparkan ralat 404). Masukkan URL Google Drive atau portal di bawah untuk terus melompat ke halaman tersebut:
+                </p>
+                <div>
+                    <label class="block text-xs uppercase tracking-wider text-yellow-400 font-bold mb-1.5">Alamat Web (URL):</label>
+                    <input type="url" id="inputUrlPautan" class="w-full bg-zinc-950 border border-zinc-700 p-2.5 rounded-xl text-sm text-white focus:border-yellow-400 outline-none" placeholder="https://drive.google.com/...">
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="simpanDanBukaPautan()" class="flex-grow bg-yellow-400 text-black font-extrabold py-2.5 rounded-xl hover:bg-yellow-500 transition text-sm">Simpan &amp; Buka</button>
+                    <button onclick="tutupModalPautan()" class="bg-zinc-800 text-gray-300 border border-zinc-700 font-bold px-4 py-2.5 rounded-xl hover:bg-zinc-700 transition text-sm">Tutup</button>
                 </div>
             </div>
         </div>
@@ -677,13 +816,66 @@
             return `${parts[2]}/${parts[1]}/${parts[0]}${hari ? ` (${hari})` : ""}`;
         }
 
-        // Inisialisasi tarikh hari ini dan senarai rekod tersimpan
+        const STORAGE_LINKS = "mrsmku_custom_links";
+        let kunciPautanAktif = "";
+
+        function inisialisasiPautanPortal() {
+            let tersimpan = {};
+            try { tersimpan = JSON.parse(localStorage.getItem(STORAGE_LINKS) || "{}"); } catch {}
+            document.querySelectorAll("a.button-link[data-link-key]").forEach((el) => {
+                const key = el.dataset.linkKey;
+                if (tersimpan[key]) el.href = tersimpan[key];
+                el.addEventListener("click", (e) => {
+                    const hrefSemasa = el.getAttribute("href") || "";
+                    if (!hrefSemasa || hrefSemasa.startsWith("PAUTAN_GOOGLE_DRIVE_")) {
+                        e.preventDefault();
+                        bukaModalPautan(key, el.dataset.linkLabel || el.textContent.trim(), el);
+                    }
+                });
+            });
+        }
+
+        function bukaModalPautan(key, label) {
+            kunciPautanAktif = key;
+            document.getElementById("namaButangPautan").textContent = label;
+            document.getElementById("inputUrlPautan").value = "";
+            const modal = document.getElementById("modalTetapanPautan");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.getElementById("inputUrlPautan").focus();
+        }
+
+        function tutupModalPautan() {
+            const modal = document.getElementById("modalTetapanPautan");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function simpanDanBukaPautan() {
+            const url = document.getElementById("inputUrlPautan").value.trim();
+            if (!/^https?:\/\//i.test(url)) {
+                alert("Sila masukkan alamat web yang sah bermula dengan https://");
+                return;
+            }
+            let tersimpan = {};
+            try { tersimpan = JSON.parse(localStorage.getItem(STORAGE_LINKS) || "{}"); } catch {}
+            tersimpan[kunciPautanAktif] = url;
+            localStorage.setItem(STORAGE_LINKS, JSON.stringify(tersimpan));
+            const el = document.querySelector(`a.button-link[data-link-key="${kunciPautanAktif}"]`);
+            if (el) el.href = url;
+            tutupModalPautan();
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        // Inisialisasi tarikh, pautan portal, RPT & senarai rekod tersimpan
         document.addEventListener("DOMContentLoaded", () => {
             const hariIni = new Date().toISOString().split("T")[0];
             const elLapTarikh = document.getElementById("lapTarikh");
             const elPrhTarikh = document.getElementById("prhTarikh");
             if (elLapTarikh && !elLapTarikh.value) elLapTarikh.value = hariIni;
-            if (elPrhTarikh && !elPrhTarikh.value) elPrhTarikh.value = hariIni;
+            if (elPrhTarikh && !elPrhTarikh.value) elPrhTarikh.value = "2027-01-05";
+            inisialisasiPautanPortal();
+            inisialisasiPenjanaRph();
             paparSenaraiRekod("laporan");
             paparSenaraiRekod("prh");
         });
@@ -1131,102 +1323,321 @@ ${d.cadangan || "-"}
 © ${d.pelapor}`;
         }
 
-        // Logik PENJANA PRH (Baharu)
-        function binaTemplatPrh(data) {
-            return `====================================================
-RANCANGAN PENGAJARAN HARIAN (PRH) BAHASA MELAYU
-MRSM KUANTAN
-====================================================
+        // Logik PENJANA PRH / RPH (Rujukan RPT T2-T5, DSKP & Template PS 1 Muka Surat)
+        function inisialisasiPenjanaRph() {
+            const selMinggu = document.getElementById("prhMinggu");
+            if (selMinggu && window.KALENDAR_RPT_2027) {
+                selMinggu.innerHTML = "";
+                window.KALENDAR_RPT_2027.forEach((w) => {
+                    const opt = document.createElement("option");
+                    opt.value = String(w.m);
+                    opt.textContent = `Minggu ${w.m} (${w.label})`;
+                    selMinggu.appendChild(opt);
+                });
+            }
+            kemasKiniDariRPT(true);
+            isiSenaraiDskpSp();
+        }
 
-Tarikh         : ${formatTarikhPaparan(data.tarikh)}
-Masa           : ${data.masa || "-"}
-Tingkatan/Kelas: ${data.kelas || "-"}
-Kemahiran/Fokus: ${data.kemahiran}
-Tema & Tajuk   : ${data.tajuk || "[Masukkan Tema & Tajuk]"}
-Tahap Murid    : ${data.tahap}
-Pendekatan     : ${data.kaedah || "PAK-21"}
+        function cariMingguDariTarikh(tarikhStr) {
+            const kalendar = window.KALENDAR_RPT_2027 || [];
+            if (!tarikhStr || !kalendar.length) return 1;
+            const t = new Date(tarikhStr + "T00:00:00").getTime();
+            const mula = new Date(kalendar[0].mula + "T00:00:00").getTime();
+            if (isNaN(t) || isNaN(mula)) return 1;
+            const bezaMinggu = Math.floor((t - mula) / (7 * 24 * 60 * 60 * 1000)) + 1;
+            return Math.min(Math.max(bezaMinggu, 1), kalendar.length);
+        }
 
-----------------------------------------------------
-1. STANDARD KANDUNGAN & STANDARD PEMBELAJARAN
-----------------------------------------------------
-${data.standard || "Selaras dengan DSKP KSSM Bahasa Melayu (sila nyatakan kod SK/SP khusus)."}
+        function dapatkanTingkatanDskp(tingkatan, mingguObj) {
+            return (mingguObj && mingguObj.dskpTingkatan) ? mingguObj.dskpTingkatan : String(tingkatan);
+        }
 
-----------------------------------------------------
-2. OBJEKTIF PEMBELAJARAN
-----------------------------------------------------
-Pada akhir pengajaran dan pembelajaran, murid dapat:
-1. Menguasai isi penting dan teknik yang berkaitan dengan tajuk "${data.tajuk || "pembelajaran hari ini"}" dengan tepat.
-2. Menghasilkan tugasan/latihan bertulis atau lisan mengikut hukum tatabahasa yang betul.
+        function kemasKiniDariRPT(dariTarikh = false) {
+            const tarikhStr = document.getElementById("prhTarikh").value;
+            const tingkatan = document.getElementById("prhTingkatan").value;
+            const selMinggu = document.getElementById("prhMinggu");
+            if (dariTarikh) {
+                const mAuto = cariMingguDariTarikh(tarikhStr);
+                selMinggu.value = String(mAuto);
+            }
+            const minggu = parseInt(selMinggu.value || "1", 10);
+            const kalItem = (window.KALENDAR_RPT_2027 || []).find(w => w.m === minggu);
+            const rptTingkatan = (window.RPT_2027 && window.RPT_2027[tingkatan]) || {};
+            const dataMinggu = rptTingkatan[minggu] || { tema: "TIADA REKOD", tajukList: [] };
 
-----------------------------------------------------
-3. KRITERIA KEJAYAAN
-----------------------------------------------------
-Murid dianggap berjaya sekiranya dapat menyiapkan tugasan individu/kumpulan dengan sekurang-kurangnya 80% ketepatan.
+            const luarTahun = tarikhStr && !tarikhStr.startsWith("2027-");
+            document.getElementById("badgeRptMinggu").textContent = `RPT 2027 TINGKATAN ${tingkatan} • MINGGU ${minggu}`;
+            document.getElementById("badgeRptTarikh").textContent = kalItem ? kalItem.label : "-";
+            document.getElementById("teksRptStatus").textContent = (luarTahun ? "[Tarikh luar 2027 — boleh pilih Minggu manual] " : "") + dataMinggu.tema;
 
-----------------------------------------------------
-4. AKTIVITI PENGAJARAN & PEMUDAHCARAAN (PdPc)
-----------------------------------------------------
-- Set Induksi (5 minit): Soal jawab pantas / rangsangan visual berkaitan tajuk.
-- Langkah 1 (15 minit): Penerangan konsep utama dan teknik oleh guru menggunakan nota Portal Digital BM.
-- Langkah 2 (20 minit): Aktiviti berkumpulan (${data.kaedah || "Think-Pair-Share"}) dan perbincangan dapatan.
-- Langkah 3 (15 minit): Latihan pengukuhan berfokus & semakan rakan sebaya / guru.
-- Penutup (5 minit): Rumusan isi pelajaran oleh murid dan guru.
+            const selTajuk = document.getElementById("prhTajukSelect");
+            selTajuk.innerHTML = "";
+            const senaraiTajuk = dataMinggu.tajukList || [];
 
-----------------------------------------------------
-5. BBM / EMK / PENTAKSIRAN (PBD)
-----------------------------------------------------
-- BBM : Portal Digital Kelas BM MRSMKu, lembaran kerja, paparan slaid.
-- EMK : Bahasa, Nilai Murni, Teknologi Maklumat & Komunikasi.
-- PBD : Pemerhatian, soal jawab lisan dan semakan hasil kerja murid.
+            if (senaraiTajuk.length) {
+                senaraiTajuk.forEach((item, idx) => {
+                    const opt = document.createElement("option");
+                    opt.value = String(idx);
+                    opt.textContent = item.tajuk;
+                    selTajuk.appendChild(opt);
+                });
+            } else {
+                const optKosong = document.createElement("option");
+                optKosong.value = "manual";
+                optKosong.textContent = `${dataMinggu.status || dataMinggu.tema} — Pilih SK/SP DSKP atau tukar Minggu`;
+                selTajuk.appendChild(optKosong);
+            }
 
-----------------------------------------------------
-6. REFLEKSI GURU
-----------------------------------------------------
-___ / ___ orang murid dapat mencapai objektif yang ditetapkan.
-___ / ___ orang murid memerlukan bimbingan/intervensi susulan.`;
+            const optManual = document.createElement("option");
+            optManual.value = "manual";
+            optManual.textContent = "— Tajuk Manual / Pilih daripada DSKP —";
+            selTajuk.appendChild(optManual);
+
+            isiSenaraiDskpSp();
+            pilihTajukRpt();
+        }
+
+        function huraikanSp(spKod, tingkatanDskp) {
+            const skKod = spKod.split(".").slice(0, 2).join(".");
+            const skTeks = (window.DSKP_BM && window.DSKP_BM.SK[skKod]) || "";
+            const petaSp = (window.DSKP_BM && window.DSKP_BM.SP[tingkatanDskp]) || (window.DSKP_BM && window.DSKP_BM.SP["5"]) || {};
+            const spTeks = petaSp[spKod] || "";
+            return {
+                skKod,
+                skFull: skTeks ? `${skKod} ${skTeks}` : skKod,
+                spFull: spTeks ? `${spKod} ${spTeks}` : spKod
+            };
+        }
+
+        function pilihTajukRpt() {
+            const tingkatan = document.getElementById("prhTingkatan").value;
+            const minggu = parseInt(document.getElementById("prhMinggu").value || "1", 10);
+            const dataMinggu = (window.RPT_2027 && window.RPT_2027[tingkatan] && window.RPT_2027[tingkatan][minggu]) || { tema: "", tajukList: [] };
+            const pilihan = document.getElementById("prhTajukSelect").value;
+            const dskpTing = dapatkanTingkatanDskp(tingkatan, dataMinggu);
+
+            document.getElementById("prhTema").value = dataMinggu.tema || "";
+
+            if (pilihan !== "manual" && dataMinggu.tajukList && dataMinggu.tajukList[Number(pilihan)]) {
+                const item = dataMinggu.tajukList[Number(pilihan)];
+                document.getElementById("prhTajuk").value = item.tajuk;
+                const spList = item.sp || [];
+                if (spList.length) {
+                    const utama = huraikanSp(spList[0], dskpTing);
+                    document.getElementById("prhSk").value = utama.skFull;
+                    document.getElementById("prhSpUtama").value = utama.spFull;
+                    const terkait = spList.slice(1).map(k => huraikanSp(k, dskpTing).spFull);
+                    document.getElementById("prhSpTerkait").value = terkait.join("\n");
+                }
+            } else {
+                document.getElementById("prhTajuk").value = dataMinggu.status || dataMinggu.tema || "";
+                if (!document.getElementById("prhSk").value.trim()) {
+                    const def = huraikanSp("1.1.1", dskpTing);
+                    document.getElementById("prhSk").value = def.skFull;
+                    document.getElementById("prhSpUtama").value = def.spFull;
+                }
+            }
+
+            selaraskanObjektifAuto();
+            if (!document.getElementById("prhSetInduksi").value.trim() && !document.getElementById("prhAktiviti").value.trim()) {
+                janaPrhAI(false);
+            }
+        }
+
+        function isiSenaraiDskpSp() {
+            const bidang = document.getElementById("dskpFilterBidang").value;
+            const tingkatan = document.getElementById("prhTingkatan").value;
+            const minggu = parseInt(document.getElementById("prhMinggu").value || "1", 10);
+            const dataMinggu = (window.RPT_2027 && window.RPT_2027[tingkatan] && window.RPT_2027[tingkatan][minggu]) || {};
+            const dskpTing = dapatkanTingkatanDskp(tingkatan, dataMinggu);
+            const petaSp = (window.DSKP_BM && window.DSKP_BM.SP[dskpTing]) || {};
+
+            const selSp = document.getElementById("dskpPilihSp");
+            selSp.innerHTML = "";
+            Object.keys(petaSp).filter(k => k.startsWith(bidang + ".")).forEach((kod) => {
+                const opt = document.createElement("option");
+                opt.value = kod;
+                const ringkas = petaSp[kod].length > 68 ? petaSp[kod].slice(0, 65) + "..." : petaSp[kod];
+                opt.textContent = `${kod} — ${ringkas}`;
+                selSp.appendChild(opt);
+            });
+        }
+
+        function tetapkanSpUtamaDariDskp() {
+            const kod = document.getElementById("dskpPilihSp").value;
+            if (!kod) return;
+            const tingkatan = document.getElementById("prhTingkatan").value;
+            const minggu = parseInt(document.getElementById("prhMinggu").value || "1", 10);
+            const dataMinggu = (window.RPT_2027 && window.RPT_2027[tingkatan] && window.RPT_2027[tingkatan][minggu]) || {};
+            const info = huraikanSp(kod, dapatkanTingkatanDskp(tingkatan, dataMinggu));
+            document.getElementById("prhSk").value = info.skFull;
+            document.getElementById("prhSpUtama").value = info.spFull;
+            selaraskanObjektifAuto();
+        }
+
+        function tambahSpTerkaitDariDskp() {
+            const kod = document.getElementById("dskpPilihSp").value;
+            if (!kod) return;
+            const tingkatan = document.getElementById("prhTingkatan").value;
+            const minggu = parseInt(document.getElementById("prhMinggu").value || "1", 10);
+            const dataMinggu = (window.RPT_2027 && window.RPT_2027[tingkatan] && window.RPT_2027[tingkatan][minggu]) || {};
+            const info = huraikanSp(kod, dapatkanTingkatanDskp(tingkatan, dataMinggu));
+            const el = document.getElementById("prhSpTerkait");
+            const sediaAda = el.value.trim();
+            if (sediaAda.includes(kod)) return;
+            el.value = sediaAda ? `${sediaAda}\n${info.spFull}` : info.spFull;
+            selaraskanObjektifAuto();
+        }
+
+        function selaraskanObjektifAuto() {
+            const tajuk = document.getElementById("prhTajuk").value.trim() || "tajuk pembelajaran";
+            const spUtama = document.getElementById("prhSpUtama").value.trim();
+            const spTerkait = document.getElementById("prhSpTerkait").value.trim();
+
+            const ringkasSp = (teks) => teks.replace(/^\d+\.\d+\.\d+\s*/, "").trim();
+            const obj1 = spUtama
+                ? `1. ${ringkasSp(spUtama).replace(/\.$/, "")} berkaitan "${tajuk}" dengan betul dan tepat.`
+                : `1. Menguasai kemahiran bahasa yang ditetapkan bagi tajuk "${tajuk}" dengan betul.`;
+            const barisTerkait = spTerkait.split("\n").map(s => s.trim()).filter(Boolean);
+            const obj2 = barisTerkait.length
+                ? `2. ${ringkasSp(barisTerkait[0]).replace(/\.$/, "")} mengikut konteks dengan berkesan.`
+                : `2. Menghasilkan latihan atau respons bertulis/lisan secara terancang menggunakan ayat yang gramatis.`;
+
+            document.getElementById("prhObjektif").value = `Pada akhir pembelajaran murid dapat:\n${obj1}\n${obj2}`;
+        }
+
+        function ambilDataPrh() {
+            const terbezaDipilih = [];
+            if (document.getElementById("terbezaKandungan").checked) terbezaDipilih.push("Kandungan");
+            if (document.getElementById("terbezaProduk").checked) terbezaDipilih.push("Produk");
+            if (document.getElementById("terbezaProses").checked) terbezaDipilih.push("Proses");
+            if (document.getElementById("terbezaPersekitaran").checked) terbezaDipilih.push("Persekitaran");
+
+            return {
+                tarikh: document.getElementById("prhTarikh").value,
+                tingkatan: document.getElementById("prhTingkatan").value,
+                minggu: document.getElementById("prhMinggu").value,
+                kelas: document.getElementById("prhKelas").value.trim(),
+                pertemuan: document.getElementById("prhPertemuan").value.trim() || "1 SESI PERTEMUAN",
+                tema: document.getElementById("prhTema").value.trim(),
+                tajuk: document.getElementById("prhTajuk").value.trim(),
+                sk: document.getElementById("prhSk").value.trim(),
+                spUtama: document.getElementById("prhSpUtama").value.trim(),
+                spTerkait: document.getElementById("prhSpTerkait").value.trim(),
+                objektif: document.getElementById("prhObjektif").value.trim(),
+                setInduksi: document.getElementById("prhSetInduksi").value.trim(),
+                aktiviti: document.getElementById("prhAktiviti").value.trim(),
+                penutup: document.getElementById("prhPenutup").value.trim(),
+                terbezaAda: document.getElementById("prhTerbezaAda").value,
+                terbezaList: terbezaDipilih,
+                pak21Ada: document.getElementById("prhPak21Ada").value,
+                pak21Teks: document.getElementById("prhPak21Teks").value.trim(),
+                penilaian: document.getElementById("prhPenilaian").value.trim(),
+                pautanPenilaian: document.getElementById("prhPautanPenilaian").value.trim()
+            };
+        }
+
+        function isiDrafLangkahPantas(d) {
+            const tajuk = d.tajuk || "tajuk hari ini";
+            document.getElementById("prhSetInduksi").value =
+                `1. Murid menonton/meneliti bahan rangsangan berkaitan "${tajuk}".\n2. Guru dan murid bersoal jawab untuk mencungkil pengetahuan sedia ada.`;
+            document.getElementById("prhAktiviti").value =
+                `1. Guru menerangkan konsep utama dan kehendak Standard Pembelajaran bagi tajuk "${tajuk}".\n2. Murid meneliti petikan/bahan dan mengenal pasti isi penting secara berfokus.\n3. Murid melaksanakan aktiviti perbincangan kumpulan (${d.pak21Teks || "Think-Pair-Share"}).\n4. Wakil murid membentangkan hasil tugasan dan menerima maklum balas guru serta rakan.`;
+            document.getElementById("prhPenutup").value =
+                `1. Murid merumuskan isi pelajaran bertajuk "${tajuk}" dengan bimbingan guru.\n2. Guru membuat penilaian ringkas dan memberikan latihan pengukuhan.`;
         }
 
         async function janaPrhAI(gunaAI) {
-            const data = {
-                tarikh: document.getElementById("prhTarikh").value,
-                masa: document.getElementById("prhMasa").value.trim(),
-                kelas: document.getElementById("prhKelas").value.trim(),
-                kemahiran: document.getElementById("prhKemahiran").value,
-                tajuk: document.getElementById("prhTajuk").value.trim(),
-                standard: document.getElementById("prhStandard").value.trim(),
-                tahap: document.getElementById("prhTahap").value,
-                kaedah: document.getElementById("prhKaedah").value.trim()
-            };
-
-            const output = document.getElementById("outputPrh");
+            const d = ambilDataPrh();
             const loading = document.getElementById("loadingPrh");
 
             if (!gunaAI) {
-                output.value = binaTemplatPrh(data);
+                selaraskanObjektifAuto();
+                isiDrafLangkahPantas(d);
                 return;
             }
 
             loading.classList.remove("hidden");
-            const arahan = `Sediakan satu Rancangan Pengajaran Harian (PRH) Bahasa Melayu KSSM yang lengkap dan praktikal berdasarkan maklumat berikut:
-- Tarikh: ${formatTarikhPaparan(data.tarikh)}
-- Masa: ${data.masa || "60 minit"}
-- Tingkatan / Kelas: ${data.kelas || "Tingkatan 5"}
-- Kemahiran / Fokus: ${data.kemahiran}
-- Tema & Tajuk PdPc: ${data.tajuk || "Karangan / Tatabahasa SPM"}
-- Standard Kandungan & Pembelajaran: ${data.standard || "Cadangkan SK dan SP KSSM Bahasa Melayu yang paling sesuai"}
-- Tahap Murid: ${data.tahap}
-- Pendekatan / Aktiviti PAK-21: ${data.kaedah || "Think-Pair-Share"}
+            const arahan = `Berdasarkan template PERANCANGAN SUBJEK (RPH Bahasa Melayu MRSM) dalam 1 muka surat, selaraskan kandungan PdP yang praktikal dan ringkas padat bagi maklumat berikut:
+- Tingkatan: ${d.tingkatan} | Minggu: ${d.minggu} | Tarikh: ${formatTarikhPaparan(d.tarikh)}
+- Tema: ${d.tema || "-"}
+- Tajuk: ${d.tajuk || "-"}
+- Standard Kandungan: ${d.sk || "-"}
+- Standard Pembelajaran Utama: ${d.spUtama || "-"}
+- SP Terkait: ${d.spTerkait || "-"}
+- PAK21: ${d.pak21Teks}
 
-Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria Kejayaan, Set Induksi (dengan agihan masa), Langkah 1, Langkah 2, Langkah 3 (terperinci dengan aktiviti guru & murid), Penutup, BBM, EMK, Nilai Murni, Pentaksiran Bilik Darjah (PBD), dan templat Refleksi Guru. Jangan guna markdown bold (**), gunakan teks berstruktur yang bersih untuk terus disalin atau dicetak.`;
+Kembalikan JSON dengan:
+- objektif: bermula dengan "Pada akhir pembelajaran murid dapat:" diikuti 2 objektif bernombor (1., 2.) yang selaras tepat dengan SP & SP Terkait.
+- setInduksi: 2 hingga 3 langkah bernombor ringkas.
+- aktiviti: 4 hingga 5 langkah bernombor proses PdP yang jelas.
+- penutup: 2 langkah bernombor penutup pembelajaran.`;
+
+            const schemaRph = {
+                type: "OBJECT",
+                properties: {
+                    objektif: { type: "STRING" },
+                    setInduksi: { type: "STRING" },
+                    aktiviti: { type: "STRING" },
+                    penutup: { type: "STRING" }
+                },
+                required: ["objektif", "setInduksi", "aktiviti", "penutup"]
+            };
 
             try {
-                const teksAI = await hantarKeGemini([{ role: "user", parts: [{ text: arahan }] }], promptPrh, false);
-                output.value = teksAI.trim();
+                const rawJson = await hantarKeGemini([{ role: "user", parts: [{ text: arahan }] }], promptPrh, true, schemaRph);
+                const hasil = JSON.parse(rawJson);
+                document.getElementById("prhObjektif").value = (hasil.objektif || "").trim();
+                document.getElementById("prhSetInduksi").value = (hasil.setInduksi || "").trim();
+                document.getElementById("prhAktiviti").value = (hasil.aktiviti || "").trim();
+                document.getElementById("prhPenutup").value = (hasil.penutup || "").trim();
             } catch (ralat) {
-                output.value = binaTemplatPrh(data) + "\n\n[Nota: AI tidak dapat dihubungi — templat pantas dijana. Klik ⚙️ API jika dihoskan di GitHub Pages.]";
+                selaraskanObjektifAuto();
+                isiDrafLangkahPantas(d);
+                const statusEl = document.getElementById("statusSimpanPrh");
+                statusEl.textContent = "AI tidak dicapai — draf pantas diisi.";
+                statusEl.className = "text-[11px] text-yellow-400";
+                statusEl.classList.remove("hidden");
+                setTimeout(() => statusEl.classList.add("hidden"), 3000);
             } finally {
                 loading.classList.add("hidden");
             }
+        }
+
+        function gabungTeksPrh() {
+            const d = ambilDataPrh();
+            const spSemua = [d.spUtama, d.spTerkait].filter(Boolean).join("\n");
+            const terbezaTxt = d.terbezaAda === "Ada" ? `Ada (${d.terbezaList.join(", ") || "-"})` : "Tiada";
+            const pak21Txt = d.pak21Ada === "Ada" ? `Ada (${d.pak21Teks || "-"})` : "Tiada";
+            return `PERANCANGAN SUBJEK (RPH BAHASA MELAYU MRSMKu)
+JABATAN: BAHASA | SUBJEK: BAHASA MELAYU | TINGKATAN: ${d.tingkatan} | MINGGU: ${d.minggu}
+TARIKH: ${formatTarikhPaparan(d.tarikh)} ${d.kelas ? "| KELAS/MASA: " + d.kelas : ""}
+
+TEMA: ${d.tema || "-"}
+TAJUK: ${d.tajuk || "-"}
+STANDARD KANDUNGAN: ${d.sk || "-"}
+PERTEMUAN: ${d.pertemuan}
+
+STANDARD PEMBELAJARAN:
+${spSemua || "-"}
+
+OBJEKTIF:
+${d.objektif || "-"}
+
+SET INDUKSI:
+${d.setInduksi || "-"}
+
+AKTIVITI (PROSES PDP):
+${d.aktiviti || "-"}
+
+PENUTUP:
+${d.penutup || "-"}
+
+PEDAGOGI TERBEZA: ${terbezaTxt}
+PAK21: ${pak21Txt}
+PENILAIAN FORMATIF: ${d.penilaian || "-"}
+PAUTAN BAHAN PENILAIAN FORMATIF: ${d.pautanPenilaian || "-"}`;
         }
 
         // Pengurusan Rekod Tempatan (localStorage) untuk Laporan & PRH
@@ -1261,24 +1672,22 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
                 return;
             }
 
-            const kandungan = document.getElementById("outputPrh").value.trim();
-            if (!kandungan) return;
-
-            const tajuk = document.getElementById("prhTajuk").value.trim() || document.getElementById("prhKemahiran").value;
-            const tarikh = document.getElementById("prhTarikh").value;
-
+            const d = ambilDataPrh();
+            const tajuk = d.tajuk || d.tema || "RPH Bahasa Melayu";
             const senarai = dapatkanSenaraiRekod("prh");
             senarai.unshift({
                 id: Date.now(),
-                tajuk: tajuk,
-                tarikh: formatTarikhPaparan(tarikh),
-                kandungan: kandungan
+                tajuk: `T${d.tingkatan} M${d.minggu} — ${tajuk}`,
+                tarikh: formatTarikhPaparan(d.tarikh),
+                prh: d
             });
 
             localStorage.setItem(STORAGE_PRH, JSON.stringify(senarai.slice(0, 20)));
             paparSenaraiRekod("prh");
 
             const statusEl = document.getElementById("statusSimpanPrh");
+            statusEl.textContent = "Disimpan!";
+            statusEl.className = "text-[11px] text-green-400";
             statusEl.classList.remove("hidden");
             setTimeout(() => statusEl.classList.add("hidden"), 2000);
         }
@@ -1320,8 +1729,28 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
                         } else if (item.kandungan) {
                             document.getElementById("oprObjektif").value = item.kandungan;
                         }
-                    } else {
-                        document.getElementById("outputPrh").value = item.kandungan;
+                    } else if (item.prh) {
+                        const p = item.prh;
+                        document.getElementById("prhTarikh").value = p.tarikh || "2027-01-05";
+                        document.getElementById("prhTingkatan").value = p.tingkatan || "5";
+                        kemasKiniDariRPT(false);
+                        document.getElementById("prhMinggu").value = p.minggu || "1";
+                        document.getElementById("prhKelas").value = p.kelas || "";
+                        document.getElementById("prhPertemuan").value = p.pertemuan || "1 SESI PERTEMUAN";
+                        document.getElementById("prhTema").value = p.tema || "";
+                        document.getElementById("prhTajuk").value = p.tajuk || "";
+                        document.getElementById("prhSk").value = p.sk || "";
+                        document.getElementById("prhSpUtama").value = p.spUtama || "";
+                        document.getElementById("prhSpTerkait").value = p.spTerkait || "";
+                        document.getElementById("prhObjektif").value = p.objektif || "";
+                        document.getElementById("prhSetInduksi").value = p.setInduksi || "";
+                        document.getElementById("prhAktiviti").value = p.aktiviti || "";
+                        document.getElementById("prhPenutup").value = p.penutup || "";
+                        document.getElementById("prhTerbezaAda").value = p.terbezaAda || "Ada";
+                        document.getElementById("prhPak21Ada").value = p.pak21Ada || "Ada";
+                        document.getElementById("prhPak21Teks").value = p.pak21Teks || "";
+                        document.getElementById("prhPenilaian").value = p.penilaian || "";
+                        document.getElementById("prhPautanPenilaian").value = p.pautanPenilaian || "";
                     }
                 };
 
@@ -1390,10 +1819,23 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             URL.revokeObjectURL(url);
         }
 
-        function muatTurunDoc(textareaId, awalanNama) {
-            const teks = document.getElementById(textareaId).value.trim();
-            if (!teks) return;
-            eksportWordDenganLogo(awalanNama, "RANCANGAN PENGAJARAN HARIAN (PRH / RPH) BAHASA MELAYU", teks);
+        async function salinTeksPrh(butang) {
+            pastikanTeksPrhAda();
+            const teks = gabungTeksPrh();
+            try {
+                await navigator.clipboard.writeText(teks);
+                const asal = butang.textContent;
+                butang.textContent = "✅ Disalin!";
+                setTimeout(() => { butang.textContent = asal; }, 1800);
+            } catch {
+                alert("Sila guna butang Simpan Fail PDF atau Imej.");
+            }
+        }
+
+        function muatTurunDocPrh() {
+            pastikanTeksPrhAda();
+            const d = ambilDataPrh();
+            eksportWordDenganLogo("RPH_BM_MRSMKu", `PERANCANGAN SUBJEK — TINGKATAN ${d.tingkatan} (MINGGU ${d.minggu})`, gabungTeksPrh());
         }
 
         async function salinTeksOpr(butang) {
@@ -1892,20 +2334,123 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
         }
 
         function pastikanTeksPrhAda() {
-            const output = document.getElementById("outputPrh");
-            if (output.value.trim()) return true;
-            janaPrhAI(false);
-            return Boolean(output.value.trim());
+            const d = ambilDataPrh();
+            if (!d.objektif) selaraskanObjektifAuto();
+            if (!d.setInduksi && !d.aktiviti && !d.penutup) isiDrafLangkahPantas(d);
+            return true;
+        }
+
+        function lukisJadualBarisDuaKolum(ctx, x, y, wKiri, wKanan, teksKiri, teksKanan, saizFon, warnaKiri, beratKiri, tengahKanan, lukis, latarBaris = null) {
+            const padX = 16;
+            const padY = Math.max(8, Math.round(saizFon * 0.48));
+            const lineH = Math.round(saizFon * 1.32);
+
+            let tinggiKiri = 0;
+            ctx.font = `${beratKiri} ${saizFon}px Inter, Arial, sans-serif`;
+            const barisKiri = String(teksKiri || "").split("\n");
+            for (const b of barisKiri) {
+                tinggiKiri = ukurDanLukisBarisTeks(ctx, b, x + padX, tinggiKiri, wKiri - padX * 2, lineH, false);
+            }
+
+            let tinggiKanan = 0;
+            ctx.font = `500 ${saizFon}px Inter, Arial, sans-serif`;
+            const barisKanan = String(teksKanan || "-").replace(/\r/g, "").split("\n");
+            for (const b of barisKanan) {
+                if (!b.trim()) {
+                    tinggiKanan += Math.round(lineH * 0.4);
+                } else {
+                    tinggiKanan = ukurDanLukisBarisTeks(ctx, b, x + wKiri + padX, tinggiKanan, wKanan - padX * 2, lineH, false);
+                }
+            }
+
+            const h = Math.max(tinggiKiri, tinggiKanan) + padY * 2 - Math.round(lineH * 0.25);
+            if (!lukis) return h;
+
+            if (latarBaris) {
+                ctx.fillStyle = latarBaris;
+                ctx.fillRect(x, y, wKiri + wKanan, h);
+            }
+
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, wKiri, h);
+            ctx.strokeRect(x + wKiri, y, wKanan, h);
+
+            ctx.fillStyle = warnaKiri;
+            ctx.font = `${beratKiri} ${saizFon}px Inter, Arial, sans-serif`;
+            let yKiri = y + padY + Math.round(saizFon * 0.85);
+            for (const b of barisKiri) {
+                yKiri = ukurDanLukisBarisTeks(ctx, b, x + padX, yKiri, wKiri - padX * 2, lineH, true);
+            }
+
+            ctx.fillStyle = "#111827";
+            ctx.font = `500 ${saizFon}px Inter, Arial, sans-serif`;
+            let yKanan = y + padY + Math.round(saizFon * 0.85);
+            if (tengahKanan && barisKanan.length === 1) {
+                ctx.textAlign = "center";
+                ctx.font = `800 ${saizFon}px Inter, Arial, sans-serif`;
+                ctx.fillText(barisKanan[0], x + wKiri + wKanan / 2, y + Math.round(h / 2 + saizFon * 0.32));
+                ctx.textAlign = "left";
+            } else {
+                for (const b of barisKanan) {
+                    if (!b.trim()) {
+                        yKanan += Math.round(lineH * 0.4);
+                    } else {
+                        yKanan = ukurDanLukisBarisTeks(ctx, b, x + wKiri + padX, yKanan, wKanan - padX * 2, lineH, true);
+                    }
+                }
+            }
+
+            return h;
+        }
+
+        function lukisJadualTigaKolumAdaTiada(ctx, x, y, wKiri, wTengah, wKanan, labelKiri, teksAda, teksTiada, saizFon, lukis) {
+            const padX = 16;
+            const padY = Math.max(8, Math.round(saizFon * 0.45));
+            const lineH = Math.round(saizFon * 1.3);
+
+            ctx.font = `500 ${saizFon}px Inter, Arial, sans-serif`;
+            let tTengah = 0;
+            for (const b of String(teksAda || "-").split("\n")) {
+                tTengah = ukurDanLukisBarisTeks(ctx, b, x + wKiri + padX, tTengah, wTengah - padX * 2, lineH, false);
+            }
+            const h = Math.max(lineH * 2, tTengah) + padY * 2;
+            if (!lukis) return h;
+
+            ctx.strokeStyle = "#111827";
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, wKiri, h);
+            ctx.strokeRect(x + wKiri, y, wTengah, h);
+            ctx.strokeRect(x + wKiri + wTengah, y, wKanan, h);
+
+            ctx.fillStyle = "#b91c1c";
+            ctx.font = `800 ${saizFon}px Inter, Arial, sans-serif`;
+            ukurDanLukisBarisTeks(ctx, labelKiri, x + padX, y + padY + Math.round(saizFon * 0.85), wKiri - padX * 2, lineH, true);
+
+            ctx.fillStyle = "#111827";
+            ctx.font = `500 ${saizFon}px Inter, Arial, sans-serif`;
+            let yt = y + padY + Math.round(saizFon * 0.85);
+            for (const b of String(teksAda || "-").split("\n")) {
+                yt = ukurDanLukisBarisTeks(ctx, b, x + wKiri + padX, yt, wTengah - padX * 2, lineH, true);
+            }
+
+            ctx.fillStyle = "#374151";
+            ctx.textAlign = "center";
+            ctx.fillText(teksTiada, x + wKiri + wTengah + wKanan / 2, y + padY + Math.round(saizFon * 0.85));
+            ctx.textAlign = "left";
+            return h;
         }
 
         function binaKanvasPrh() {
-            if (!pastikanTeksPrhAda()) return null;
-            const teks = document.getElementById("outputPrh").value.trim();
-            const tarikh = formatTarikhPaparan(document.getElementById("prhTarikh").value);
-            const masa = document.getElementById("prhMasa").value.trim() || "-";
-            const kelas = document.getElementById("prhKelas").value.trim() || "-";
-            const kemahiran = document.getElementById("prhKemahiran").value;
-            const tajuk = document.getElementById("prhTajuk").value.trim() || "Pengajaran & Pemudahcaraan Bahasa Melayu";
+            pastikanTeksPrhAda();
+            const d = ambilDataPrh();
+            const spGabung = [d.spUtama, d.spTerkait].filter(Boolean).join("\n");
+            const terbezaAdaTxt = d.terbezaAda === "Ada"
+                ? `Ada\n${d.terbezaList.length ? d.terbezaList.join(", ") : "Kandungan / Produk / Proses"}`
+                : "-";
+            const terbezaTiadaTxt = d.terbezaAda === "Tiada" ? "Tiada ✓" : "Tiada";
+            const pak21AdaTxt = d.pak21Ada === "Ada" ? `Ada\n${d.pak21Teks || "-"}` : "-";
+            const pak21TiadaTxt = d.pak21Ada === "Tiada" ? "Tiada ✓" : "Tiada";
 
             const W = 1654;
             const H = 2339;
@@ -1914,135 +2459,149 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
             canvas.height = H;
             const ctx = canvas.getContext("2d");
 
-            // Latar putih A4 rasmi
+            // Latar putih A4 bersih (Template PERANCANGAN SUBJEK PS T5 1 muka surat)
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, W, H);
             ctx.strokeStyle = "#e4e4e7";
             ctx.lineWidth = 4;
             ctx.strokeRect(2, 2, W - 4, H - 4);
 
-            // Kepala cerah dengan jalur kuning-hitam & Logo Rasmi MRSM asal di kanan atas
-            ctx.fillStyle = "#fefce8";
-            ctx.fillRect(0, 0, W, 224);
-            ctx.fillStyle = "#0d0d0d";
-            ctx.fillRect(0, 224, W, 8);
-            ctx.fillStyle = "#facc15";
-            ctx.fillRect(0, 232, W, 10);
-
+            // Kepala Dokumen + Logo Rasmi MRSM asal di kanan atas
             ctx.fillStyle = "#0f172a";
-            ctx.font = "900 38px Inter, Arial, sans-serif";
-            ctx.fillText("MAKTAB RENDAH SAINS MARA KUANTAN", 80, 82);
-
+            ctx.font = "900 32px Inter, Arial, sans-serif";
+            ctx.fillText("MAKTAB RENDAH SAINS MARA KUANTAN", 84, 72);
             ctx.fillStyle = "#b45309";
-            ctx.font = "800 30px Inter, Arial, sans-serif";
-            ctx.fillText("RANCANGAN PENGAJARAN HARIAN (PRH / RPH)", 80, 132);
-
-            ctx.fillStyle = "#374151";
-            ctx.font = "600 22px Inter, Arial, sans-serif";
-            ctx.fillText("UNIT BAHASA MELAYU  •  PORTAL DIGITAL BAHASA MELAYU MRSMKu", 80, 178);
-
-            // Logo Rasmi MRSM asal tanpa sebarang pengubahsuaian
-            lukisLogoRasmiAsal(ctx, 1465, 114, 178);
-
-            // Kad Ringkasan Parameter PdPc
-            const kadX = 80;
-            const kadY = 266;
-            const kadW = W - 160;
-            const kadH = 150;
-            ctx.fillStyle = "#fafafa";
-            ctx.fillRect(kadX, kadY, kadW, kadH);
-            ctx.strokeStyle = "#e4e4e7";
-            ctx.lineWidth = 2;
-            ctx.strokeRect(kadX, kadY, kadW, kadH);
-            ctx.fillStyle = "#facc15";
-            ctx.fillRect(kadX, kadY, 10, kadH);
-
-            const potong = (s, had) => (s.length > had ? s.slice(0, had - 3) + "..." : s);
-            ctx.fillStyle = "#111827";
-            ctx.font = "700 23px Inter, Arial, sans-serif";
-            ctx.fillText(`Tajuk PdPc: ${potong(tajuk, 82)}`, kadX + 32, kadY + 42);
-
+            ctx.font = "900 28px Inter, Arial, sans-serif";
+            ctx.fillText("PERANCANGAN SUBJEK (RPH BAHASA MELAYU)", 84, 114);
             ctx.fillStyle = "#374151";
             ctx.font = "600 20px Inter, Arial, sans-serif";
-            ctx.fillText(`Tarikh: ${potong(tarikh, 32)}`, kadX + 32, kadY + 86);
-            ctx.fillText(`Masa: ${potong(masa, 48)}`, kadX + 540, kadY + 86);
-            ctx.fillText(`Kelas: ${potong(kelas, 34)}`, kadX + 32, kadY + 126);
-            ctx.fillText(`Kemahiran: ${potong(kemahiran, 48)}`, kadX + 540, kadY + 126);
+            ctx.fillText(`Tarikh PdPc: ${formatTarikhPaparan(d.tarikh)}${d.kelas ? `  •  Kelas/Masa: ${d.kelas}` : ""}`, 84, 152);
 
-            // Susun baris teks PRH/RPH (auto-laras supaya muat 1 muka surat A4)
-            const mentahBaris = teks.replace(/\r/g, "").split("\n");
-            const itemBaris = [];
-            let kosong = 0;
-            for (const b of mentahBaris) {
-                const bersih = b.replace(/\*\*/g, "").replace(/^#+\s*/, "").trimEnd();
-                const r = bersih.trim();
-                if (/^[=\-_]{4,}$/.test(r)) continue;
-                if (!r) {
-                    kosong++;
-                    if (kosong <= 1 && itemBaris.length > 0) itemBaris.push({ jenis: "kosong", teks: "" });
-                    continue;
+            // Logo Rasmi MRSM asal tanpa ubah suai bentuk, objek & teks
+            lukisLogoRasmiAsal(ctx, 1485, 96, 150);
+
+            const marginX = 84;
+            const fullW = W - marginX * 2;
+            const wKiri = 370;
+            const wKanan = fullW - wKiri;
+            const wAda = Math.round(wKanan * 0.55);
+            const wTiada = wKanan - wAda;
+            const startY = 186;
+            const maxY = H - 86;
+
+            function renderSemuaJadual(saizFon, lukis) {
+                let y = startY;
+                const infoW = 680;
+                const infoX = (W - infoW) / 2;
+
+                // Jadual 1: JABATAN / SUBJEK / TINGKATAN / MINGGU
+                const baris1 = [
+                    ["JABATAN", "BAHASA"],
+                    ["SUBJEK", "BAHASA MELAYU"],
+                    ["TINGKATAN", String(d.tingkatan)],
+                    ["MINGGU", String(d.minggu)]
+                ];
+                for (const [k, v] of baris1) {
+                    y += lukisJadualBarisDuaKolum(ctx, infoX, y, 300, 380, k, v, saizFon, "#111827", "800", true, lukis, "#f9fafb");
                 }
-                kosong = 0;
-                const ialahTajuk = /^\d+\.\s+[A-Z0-9\s\/&(),:-]{3,}$/.test(r)
-                    || (/^[A-Z][A-Z0-9\s\/&(),:-]{4,}$/.test(r) && !r.includes(":"));
-                itemBaris.push({ jenis: ialahTajuk ? "tajuk" : "isi", teks: bersih });
-            }
+                y += 14;
 
-            const bodyX = 86;
-            const bodyY = 452;
-            const bodyMaxW = W - 172;
-            const bodyMaxY = H - 140;
-
-            function renderIsiPrh(saizFon, nisbah, lukis) {
-                let y = bodyY;
-                const jarak = Math.round(saizFon * nisbah);
-                for (const item of itemBaris) {
-                    if (item.jenis === "kosong") {
-                        y += Math.round(jarak * 0.42);
-                        continue;
-                    }
-                    if (item.jenis === "tajuk") {
-                        y += Math.round(jarak * 0.25);
-                        ctx.font = `800 ${saizFon + 1}px Inter, Arial, sans-serif`;
-                        if (lukis) {
-                            ctx.fillStyle = "#facc15";
-                            ctx.fillRect(bodyX, y - saizFon + 4, 8, saizFon);
-                            ctx.fillStyle = "#0d0d0d";
-                        }
-                        y = ukurDanLukisBarisTeks(ctx, item.teks, bodyX + 20, y, bodyMaxW - 20, jarak, lukis);
-                    } else {
-                        ctx.font = `400 ${saizFon}px Inter, Arial, sans-serif`;
-                        ctx.fillStyle = "#1f2937";
-                        y = ukurDanLukisBarisTeks(ctx, item.teks, bodyX, y, bodyMaxW, jarak, lukis);
-                    }
+                // Jadual 2: TEMA / TAJUK / STANDARD KANDUNGAN / PERTEMUAN
+                const baris2 = [
+                    ["TEMA", d.tema || "-"],
+                    ["TAJUK", d.tajuk || "-"],
+                    ["STANDARD KANDUNGAN", d.sk || "-"],
+                    ["PERTEMUAN", d.pertemuan]
+                ];
+                for (const [k, v] of baris2) {
+                    y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, k, v, saizFon, "#b91c1c", "800", false, lukis);
                 }
+                y += 14;
+
+                // Jadual 3: PERTEMUAN 1 Header
+                const hdrH = Math.round(saizFon * 2.0);
+                if (lukis) {
+                    ctx.fillStyle = "#fef3c7";
+                    ctx.fillRect(marginX, y, fullW, hdrH);
+                    ctx.strokeStyle = "#111827";
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(marginX, y, fullW, hdrH);
+                    ctx.fillStyle = "#111827";
+                    ctx.font = `900 ${saizFon + 2}px Inter, Arial, sans-serif`;
+                    ctx.textAlign = "center";
+                    ctx.fillText("PERTEMUAN 1", marginX + fullW / 2, y + Math.round(hdrH * 0.68));
+                    ctx.textAlign = "left";
+                }
+                y += hdrH;
+
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "STANDARD\nPEMBELAJARAN", spGabung || "-", saizFon, "#b91c1c", "800", false, lukis);
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "OBJEKTIF", d.objektif || "-", saizFon, "#b91c1c", "800", false, lukis);
+
+                // Sub-bar LANGKAH PEMBELAJARAN
+                const subH = Math.round(saizFon * 1.8);
+                if (lukis) {
+                    ctx.fillStyle = "#f3f4f6";
+                    ctx.fillRect(marginX, y, fullW, subH);
+                    ctx.strokeStyle = "#111827";
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(marginX, y, fullW, subH);
+                    ctx.fillStyle = "#111827";
+                    ctx.font = `800 ${saizFon}px Inter, Arial, sans-serif`;
+                    ctx.textAlign = "center";
+                    ctx.fillText("LANGKAH PEMBELAJARAN", marginX + fullW / 2, y + Math.round(subH * 0.68));
+                    ctx.textAlign = "left";
+                }
+                y += subH;
+
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "SET INDUKSI", d.setInduksi || "-", saizFon, "#111827", "800", false, lukis);
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "AKTIVITI (PROSES PDP)", d.aktiviti || "-", saizFon, "#111827", "800", false, lukis);
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "PENUTUP", d.penutup || "-", saizFon, "#111827", "800", false, lukis);
+
+                y += lukisJadualTigaKolumAdaTiada(ctx, marginX, y, wKiri, wAda, wTiada, "PEDAGOGI TERBEZA", terbezaAdaTxt, terbezaTiadaTxt, saizFon, lukis);
+                y += lukisJadualTigaKolumAdaTiada(ctx, marginX, y, wKiri, wAda, wTiada, "PAK21", pak21AdaTxt, pak21TiadaTxt, saizFon, lukis);
+
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "PENILAIAN FORMATIF", d.penilaian || "-", saizFon, "#111827", "800", false, lukis);
+                y += lukisJadualBarisDuaKolum(ctx, marginX, y, wKiri, wKanan, "PAUTAN BAHAN\nPENILAIAN FORMATIF", d.pautanPenilaian || "-", saizFon, "#111827", "800", false, lukis);
+
                 return y;
             }
 
-            let saizFon = 24;
-            let nisbah = 1.42;
-            while (saizFon >= 13) {
-                if (renderIsiPrh(saizFon, nisbah, false) <= bodyMaxY) break;
+            // Auto-laras saiz fon supaya keseluruhan template muat dalam SATU muka surat A4
+            let saizFon = 20;
+            while (saizFon >= 11) {
+                if (renderSemuaJadual(saizFon, false) <= maxY) break;
                 saizFon -= 1;
-                if (saizFon < 18) nisbah = 1.3;
             }
-            renderIsiPrh(saizFon, nisbah, true);
+            renderSemuaJadual(saizFon, true);
 
             // Pengaki Rasmi
             ctx.fillStyle = "#0d0d0d";
-            ctx.fillRect(0, H - 56, W, 56);
+            ctx.fillRect(0, H - 52, W, 52);
             ctx.fillStyle = "#facc15";
-            ctx.fillRect(0, H - 62, W, 6);
+            ctx.fillRect(0, H - 58, W, 6);
             ctx.fillStyle = "#facc15";
-            ctx.font = "800 19px Inter, Arial, sans-serif";
-            ctx.fillText("EXCELLENCE BY DESIGN", 80, H - 22);
+            ctx.font = "800 18px Inter, Arial, sans-serif";
+            ctx.fillText("EXCELLENCE BY DESIGN", 84, H - 20);
             ctx.fillStyle = "#d4d4d8";
-            ctx.font = "500 18px Inter, Arial, sans-serif";
+            ctx.font = "500 17px Inter, Arial, sans-serif";
             ctx.textAlign = "right";
-            ctx.fillText("Portal Digital Kelas Bahasa Melayu MRSMKu  •  Dibangunkan Cikgu Wan Bee 2026", W - 80, H - 22);
+            ctx.fillText("Portal Digital Kelas Bahasa Melayu MRSMKu  •  Dibangunkan Cikgu Wan Bee 2026", W - 84, H - 20);
             ctx.textAlign = "left";
 
             return canvas;
+        }
+
+        async function janaUjiRph() {
+            await dapatkanLogoRasmiAsync();
+            const canvas = binaKanvasPrh();
+            if (!canvas) return;
+            const urlData = canvas.toDataURL("image/png");
+            pratontonMod = "prh";
+            document.getElementById("tajukPratontonImej").textContent = "👁️ Jana Uji RPH (Template PS — 1 Muka Surat A4)";
+            document.getElementById("imgPratontonLaporan").src = urlData;
+            const modal = document.getElementById("modalPratontonImej");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
         }
 
         async function muatTurunImejLaporan(tanpaBukaPratonton = false) {
@@ -2251,6 +2810,7 @@ Sertakan: Maklumat PdPc, SK & SP, Objektif Pembelajaran (boleh diukur), Kriteria
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 tutupModalPratontonImej();
+                tutupModalPautan();
                 tutupModalApi();
                 ["chatbot", "semak", "laporan", "prh"].forEach(tutupModalAI);
             }
