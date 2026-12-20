@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
     <title>Portal Digital Kelas Bahasa Melayu MRSMKu</title>
     <!-- Tailwind CSS untuk Rekabentuk Responsif & Moden -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -109,13 +112,13 @@
         <main class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-4xl px-2 mb-12">
             
             <!-- 1. BAHAN LATIHAN (Kuning) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_BAHAN_LATIHAN_DI_SINI" data-link-key="bahan_latihan" data-link-label="BAHAN LATIHAN" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
+            <a href="#tetapkan-pautan" data-link-key="bahan_latihan" data-link-label="BAHAN LATIHAN" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Fail Rujukan</span>
                 <span class="text-xl">BAHAN LATIHAN</span>
             </a>
 
             <!-- 2. TIP-TIP DAN TEKNIK (Putih) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_TIP_TIP_TEKNIK_DI_SINI" data-link-key="tip_teknik" data-link-label="TIP-TIP DAN TEKNIK" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+            <a href="#tetapkan-pautan" data-link-key="tip_teknik" data-link-label="TIP-TIP DAN TEKNIK" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Nota Padat</span>
                 <span class="text-xl">TIP-TIP DAN TEKNIK</span>
             </a>
@@ -145,7 +148,7 @@
             </a>
 
             <!-- 7. INTERVENSI (Putih) -->
-            <a href="PAUTAN_GOOGLE_DRIVE_INTERVENSI_DI_SINI" data-link-key="intervensi" data-link-label="INTERVENSI" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+            <a href="#tetapkan-pautan" data-link-key="intervensi" data-link-label="INTERVENSI" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Program Sokongan</span>
                 <span class="text-xl">INTERVENSI</span>
             </a>
@@ -169,13 +172,13 @@
             </a>
 
             <!-- 11. SMART OMR (Putih - Fitur Baharu) -->
-            <a href="https://wanbee68.github.io/omr-mudah-alih/" data-link-key="smart_omr" data-link-label="SMART OMR" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
+            <a href="https://imbas-omr.netlify.app" data-link-key="smart_omr" data-link-label="SMART OMR" target="_blank" rel="noopener noreferrer" class="button-link bg-white text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-white">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Imbasan Jawapan AI</span>
                 <span class="text-xl">SMART OMR</span>
             </a>
 
             <!-- 12. DASHBOARD PENANDAAN (Kuning - Fitur Baharu) -->
-            <a href="https://wanbee68.github.io/sistem-ubbm/" data-link-key="penandaan" data-link-label="DASHBOARD PENANDAAN" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
+            <a href="https://span-mrsmku.netlify.app" data-link-key="penandaan" data-link-label="DASHBOARD PENANDAAN" target="_blank" rel="noopener noreferrer" class="button-link bg-yellow-400 text-black font-extrabold text-lg py-5 px-6 rounded-2xl flex flex-col items-center justify-center text-center transition-all duration-300 glow-hover">
                 <span class="text-xs tracking-widest text-black/60 uppercase mb-1">Rekod Markah &amp; Skor</span>
                 <span class="text-xl">DASHBOARD PENANDAAN</span>
             </a>
@@ -679,6 +682,31 @@
         </div>
     </div>
 
+    <!-- Modal Paparan Portal Bersepadu (Dengan Butang Kembali ke Portal Digital Bahasa Melayu) -->
+    <div id="modalViewerPortal" class="fixed inset-0 bg-zinc-950 z-[70] hidden flex-col">
+        <div class="bg-black border-b-2 border-yellow-400 px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+            <button onclick="tutupViewerPortal()" class="bg-yellow-400 hover:bg-yellow-500 text-black font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shadow focus:outline-none">
+                <span>⬅️</span>
+                <span>Kembali ke Portal Digital BM</span>
+            </button>
+            <div class="flex flex-col items-center text-center min-w-0 px-2">
+                <span id="viewerTajuk" class="text-xs sm:text-sm font-extrabold text-yellow-400 tracking-wide truncate max-w-[220px] sm:max-w-md">PORTAL</span>
+                <span id="viewerUrlTeks" class="text-[10px] text-gray-400 truncate max-w-[220px] sm:max-w-md"></span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="tukarPautanDariViewer()" class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 text-xs font-bold px-3 py-2 rounded-xl transition focus:outline-none">🔗 Tukar Pautan</button>
+                <a id="viewerBukaTab" href="#" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-gray-200 text-black text-xs font-extrabold px-3 py-2 rounded-xl transition">↗️ Tab Baharu</a>
+            </div>
+        </div>
+        <div class="relative flex-grow bg-white">
+            <div id="viewerLoading" class="absolute inset-0 bg-zinc-950/90 flex flex-col items-center justify-center gap-3 text-yellow-400 text-sm font-semibold z-10">
+                <div class="spinner border-2 border-transparent border-t-yellow-400 w-7 h-7 rounded-full"></div>
+                <span>Membuka portal...</span>
+            </div>
+            <iframe id="viewerIframe" title="Paparan Portal Bersepadu" class="w-full h-full border-0" allow="camera *; microphone *; clipboard-read *; clipboard-write *; fullscreen *"></iframe>
+        </div>
+    </div>
+
     <!-- Modal Tetapan Pautan Butang (Elak Ralat 404 jika URL belum diisi) -->
     <div id="modalTetapanPautan" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-[60] hidden justify-center items-center p-4">
         <div class="bg-zinc-900 border border-yellow-400/50 w-full max-w-md rounded-3xl overflow-hidden shadow-2xl">
@@ -818,6 +846,7 @@
 
         const STORAGE_LINKS = "mrsmku_custom_links";
         let kunciPautanAktif = "";
+        let labelPautanAktif = "";
 
         function inisialisasiPautanPortal() {
             let tersimpan = {};
@@ -826,19 +855,59 @@
                 const key = el.dataset.linkKey;
                 if (tersimpan[key]) el.href = tersimpan[key];
                 el.addEventListener("click", (e) => {
+                    e.preventDefault();
                     const hrefSemasa = el.getAttribute("href") || "";
-                    if (!hrefSemasa || hrefSemasa.startsWith("PAUTAN_GOOGLE_DRIVE_")) {
-                        e.preventDefault();
-                        bukaModalPautan(key, el.dataset.linkLabel || el.textContent.trim(), el);
+                    const label = el.dataset.linkLabel || el.textContent.trim();
+                    if (!/^https?:\/\//i.test(hrefSemasa)) {
+                        bukaModalPautan(key, label, "");
+                        return;
                     }
+                    bukaDalamViewerPortal(key, label, hrefSemasa);
                 });
             });
         }
 
-        function bukaModalPautan(key, label) {
+        function bukaDalamViewerPortal(key, label, url) {
+            // Google Drive/Docs menyekat paparan iframe, jadi buka di tab baharu
+            if (/^https?:\/\/(drive|docs|sheets|slides)\.google\.com/i.test(url)) {
+                window.open(url, "_blank", "noopener,noreferrer");
+                return;
+            }
             kunciPautanAktif = key;
+            labelPautanAktif = label;
+            document.getElementById("viewerTajuk").textContent = label;
+            document.getElementById("viewerUrlTeks").textContent = url;
+            document.getElementById("viewerBukaTab").href = url;
+            const loading = document.getElementById("viewerLoading");
+            const iframe = document.getElementById("viewerIframe");
+            loading.classList.remove("hidden");
+            iframe.onload = () => loading.classList.add("hidden");
+            setTimeout(() => loading.classList.add("hidden"), 2500);
+            iframe.src = url;
+
+            const modal = document.getElementById("modalViewerPortal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function tutupViewerPortal() {
+            const modal = document.getElementById("modalViewerPortal");
+            const iframe = document.getElementById("viewerIframe");
+            iframe.src = "about:blank";
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function tukarPautanDariViewer() {
+            const urlSemasa = document.getElementById("viewerBukaTab").getAttribute("href") || "";
+            bukaModalPautan(kunciPautanAktif, labelPautanAktif, urlSemasa);
+        }
+
+        function bukaModalPautan(key, label, urlAsal = "") {
+            kunciPautanAktif = key;
+            labelPautanAktif = label;
             document.getElementById("namaButangPautan").textContent = label;
-            document.getElementById("inputUrlPautan").value = "";
+            document.getElementById("inputUrlPautan").value = /^https?:\/\//i.test(urlAsal) ? urlAsal : "";
             const modal = document.getElementById("modalTetapanPautan");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -864,7 +933,7 @@
             const el = document.querySelector(`a.button-link[data-link-key="${kunciPautanAktif}"]`);
             if (el) el.href = url;
             tutupModalPautan();
-            window.open(url, "_blank", "noopener,noreferrer");
+            bukaDalamViewerPortal(kunciPautanAktif, labelPautanAktif || kunciPautanAktif, url);
         }
 
         // Inisialisasi tarikh, pautan portal, RPT & senarai rekod tersimpan
@@ -2809,6 +2878,7 @@ PAUTAN BAHAN PENILAIAN FORMATIF: ${d.pautanPenilaian || "-"}`;
         // Tutup modal menggunakan kekunci Escape
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
+                tutupViewerPortal();
                 tutupModalPratontonImej();
                 tutupModalPautan();
                 tutupModalApi();
